@@ -1,0 +1,1153 @@
+
+# SubculturesStyleStudio — Visual Direction & Asset Library Brief v2.0
+
+**Document type:** Creative direction, asset-production specification, asset-library organization standard  
+**Project:** SubculturesStyleStudio — clean V2 project  
+**Status:** Working production brief; confirmed decisions are distinguished from recommendations and open decisions  
+**Primary use:** Persistent reference for reviewing inspiration, planning visual assets, commissioning or generating artwork, organizing approved files, and integrating assets into the storefront.
+
+---
+
+## Document Control and Interpretation
+
+This brief revises the original Visual Direction & Asset Library Brief for the current V2 scope. It is not a request to recreate every asset category from the earlier concept.
+
+Use the labels below consistently:
+
+- **CONFIRMED** — explicitly established project requirement.
+- **RECOMMENDED** — a practical production or implementation recommendation, not a user-approved business decision.
+- **OPEN DECISION** — information that must be confirmed before the affected asset is finalized or implementation depends on it.
+- **PHASE 2** — intentionally deferred. Do not build or generate production assets for it during the initial MVP unless specifically requested.
+- **OUT OF SCOPE FOR MVP** — do not implement as part of the current launch.
+
+Do not silently convert recommendations into confirmed requirements. If a missing decision materially affects an asset, ask before producing a large batch.
+
+# 1. Purpose and Creative Mandate
+
+SubculturesStyleStudio is a fashion-focused ecommerce experience built around individually curated, physical clothing bundles. The visual system must make the three primary aesthetics feel like distinct worlds while keeping them recognizably part of one brand.
+
+The asset library is not a folder of attractive but unrelated images. It is a controlled production library whose contents must be:
+
+1. Visually coherent within each aesthetic.
+2. Distinct enough that the three storefront identities do not look like recolors of one template.
+3. Usable in the actual website, not merely attractive in a mood board.
+4. Organized so the owner can locate, replace, approve, reject, and version assets without needing to redesign the site.
+5. Designed around the current MVP rather than speculative future features.
+6. Light enough to load well on desktop and mobile.
+7. Legally and technically usable, with provenance and usage rights recorded.
+
+**CONFIRMED:** The current storefront has three aesthetic identities: Y2K, Alternative, and Fairy. Each should feel like entering a genuinely different website from its homepage.
+
+**CONFIRMED:** SUBCULTURES is the recognizable connecting thread across the three identities. Each aesthetic has its own logo treatment/identity, but all three belong to the same overall brand.
+
+**CONFIRMED:** The previous three-doll brand concept is being removed from the current direction. Do not create a three-doll hero, three-doll compact logo, or three-doll brand system for the MVP.
+
+**CONFIRMED:** The public style quiz and dress-up game are deferred to Phase 2. The current asset-production effort should support the actual MVP storefront and its products.
+
+**CONFIRMED:** The three entrance doors are to be coded in HTML/CSS. They are not static AI-generated door illustrations and should not be treated as ordinary image assets.
+
+# 2. Brand Architecture
+
+## 2.1 One Parent Brand, Three Aesthetic Identities
+
+The brand architecture is:
+
+- **Parent identity:** SUBCULTURES / SubculturesStyleStudio.
+- **Y2K identity:** A distinct early-2000s pink/glam fashion world.
+- **Alternative identity:** A distinct goth, punk, grunge, and emo fashion world.
+- **Fairy identity:** A distinct fairy-grunge, soft-goth, earthy, and witchy fashion world.
+
+The identities should be expressive and visually specific. They should not be reduced to three color palettes applied to identical layouts.
+
+Each aesthetic needs its own recognizable visual signature, including:
+
+- Its own logo treatment.
+- Its own typography and typographic behavior.
+- Its own homepage hero artwork or photography.
+- Its own homepage composition and placement of text.
+- Its own background textures and visual atmosphere.
+- Its own decorative vocabulary.
+- Its own cursor treatment, subject to browser and accessibility limitations.
+- Its own button, border, ornament, and small interface styling.
+
+The shared brand connection can appear through the SUBCULTURES name, shared information architecture, common product functionality, consistent interaction patterns, and carefully chosen common details. Do not force identical logo artwork or identical homepage layouts across all three aesthetics.
+
+## 2.2 Brand Name and Wordmark
+
+**CONFIRMED:** SUBCULTURES is the common brand thread. Each aesthetic has its own logo.
+
+The logo artwork must be legible and usable in real interface contexts. It should not be designed only as a large decorative poster.
+
+Create logo deliverables as separate assets or vector files where possible:
+
+- Primary aesthetic-specific logo/wordmark.
+- Compact header version.
+- Small icon or favicon candidate, if the design supports it.
+- Light and dark/background-compatible variants when needed.
+- A monochrome or simplified version for constrained contexts, if useful.
+
+**RECOMMENDED:** Keep the actual wordmark text as editable HTML text or vector text where practical rather than baking every instance into a raster image. This helps responsive sizing, accessibility, and future copy corrections. If the logo is a custom graphic, retain a clean source file and a transparent export.
+
+**OPEN DECISION:** Exact spelling, capitalization, and typography of each logo should be approved during visual exploration. Do not invent separate business names for the three themes; they are aesthetic identities within SUBCULTURES.
+
+# 3. Aesthetic Direction Standards
+
+These definitions are controlling art direction. Use them when analyzing references, writing image prompts, selecting stock/commissioned imagery, or rejecting off-direction assets.
+
+## 3.1 Y2K — Pink, Glam, Playful Early-2000s Fashion
+
+**Core mood:** Pink, glamorous, playful, expressive, fashionable, glossy, nostalgic, confident, and distinctly early-2000s.
+
+**Visual vocabulary:**
+
+- Vibrant and glossy pinks, with supporting shades selected through reference analysis.
+- Rhinestones, glitter, hearts, stars, bows, butterflies, and glam accessories.
+- Early-2000s fashion-magazine energy and pop-fashion styling.
+- Shiny plastics, glossy surfaces, small metallic details, and playful digital embellishments.
+- Fashion-forward compositions with a sense of personality and fun.
+- Carefully controlled visual clutter: layered and expressive, but still readable.
+
+**Cyber influence:** A small amount of cyber influence may appear as an accent. It is not the primary aesthetic.
+
+**Avoid:**
+
+- Treating all Y2K as chrome, holographic, silver, or futuristic.
+- Excessive holographic gradients, chrome effects, neon, or sci-fi interface styling.
+- Generic “future technology” imagery.
+- Making the page look like a sterile control panel.
+- Flat, generic minimalism that removes the personality of the aesthetic.
+- Overusing childish clip-art motifs or decorative elements without a coherent visual system.
+
+**Image direction:** When fashion imagery is used, clothing and styling should read as wearable early-2000s-inspired fashion, not a costume. Images should have a clear focal point and enough visual space for text overlays where required.
+
+## 3.2 Alternative — Goth, Punk, Grunge, and Emo
+
+**Core mood:** Edgy, rebellious, expressive, dark, fashion-forward, cool, and self-assured. This identity should have bite without becoming a horror theme.
+
+**Visual vocabulary:**
+
+- Black, charcoal, deep plum, burgundy, and silver accents.
+- Goth, punk, grunge, and emo fashion influences.
+- Distressed textures, chains, hardware, safety-pin details, dark lace, mesh, plaid, worn materials, and layered styling.
+- Strong editorial fashion imagery.
+- Dark romantic details balanced with rebellious and street-influenced elements.
+- Contrast, texture, and intentional roughness.
+
+**Avoid:**
+
+- Making every visual about vampires, blood, coffins, skulls, or horror.
+- Generic Halloween graphics.
+- Overly theatrical costume-goth.
+- Using black backgrounds and low-contrast grey text to the point that content is difficult to read.
+- Treating Alternative as one narrow substyle; it must be broad enough to accommodate goth, punk, grunge, and emo preferences.
+
+**Image direction:** Fashion should remain the subject. Use real-feeling garments, textures, accessories, and styling rather than relying on supernatural or horror props to communicate the theme.
+
+## 3.3 Fairy — Fairy Grunge, Soft Goth, Earthy Goth Hippie
+
+**Core mood:** Moody, earthy, mystical, delicate but edgy, slightly witchy, worn-in, atmospheric, and expressive.
+
+This is not cheerful boho, generic cottagecore, or a conventional festival aesthetic. The direction combines fairy grunge, soft goth, and earthy goth hippie with restrained vintage-hippie influence.
+
+**Visual vocabulary:**
+
+- Muted forest green, moss, olive, brown, charcoal, dusty mauve, faded cream, and related muted earth tones.
+- Subtle fairy and nature motifs: moths, butterflies, small wings, moon imagery, delicate natural details.
+- Worn, faded, distressed, vintage, and tactile materials.
+- Layered earthy clothing, vintage knits, lace, dark florals used sparingly, natural jewelry, and soft-grunge styling.
+- Quiet mystical or witchy atmosphere.
+- Shadowy, imperfect, editorial natural elements rather than cute decorative fantasy.
+- A sense of lived-in style, not polished costume styling.
+
+**Avoid:**
+
+- Tacky or cheesy fairy illustrations.
+- Excessive bright flowers, mushrooms, or whimsical fantasy motifs.
+- Generic beige boho, macramé-heavy styling, or conventional festival hippie imagery.
+- Overly sweet pastel fairycore.
+- A polished cottagecore look that loses the grunge and soft-goth edge.
+- Renaissance-fair costumes or fantasy-princess imagery.
+
+**Image direction:** Fairy details should be restrained and atmospheric. Fashion, texture, and styling remain central. The visual identity should feel earthy and slightly mysterious, not like a children's fantasy illustration.
+
+## 3.4 Cross-Theme Consistency Rules
+
+The three themes should not be made consistent by forcing the same image treatment onto all of them. Consistency comes from:
+
+- Professional asset quality.
+- Deliberate composition.
+- Appropriate readability and accessibility.
+- Consistent technical standards.
+- Shared brand naming and information architecture.
+- Thoughtful transitions and interaction behavior.
+
+Do not reuse one hero image across all three themes merely to simplify production. Each theme needs its own homepage identity.
+
+# 4. Website Experience and Asset Behavior
+
+## 4.1 Three Distinct Aesthetic Homepages
+
+**CONFIRMED:** Each aesthetic homepage should feel like entering a genuinely different website, not like selecting a color scheme.
+
+The homepage for each theme should have its own:
+
+- Logo.
+- Cursor treatment.
+- Typography and text styling.
+- Hero image or images.
+- Hero positioning and layout composition.
+- Background texture and overall visual composition.
+- Decorative motifs and visual language.
+- Button and interface styling appropriate to that identity.
+
+The homepages can have different visual compositions. They do not need to place the logo, hero, headline, and calls to action in identical positions.
+
+The assets must be created with actual responsive page layouts in mind. A dramatic desktop composition that becomes unusable on a phone is not a successful homepage asset.
+
+## 4.2 Shared Pages with Theme Skins
+
+**CONFIRMED:** Shop, product, FAQ, checkout, and other non-homepage pages retain the same information architecture and functionality across themes. Switching the selected theme changes the visual skin without navigating the customer away from the page they are currently viewing.
+
+For asset production, this means:
+
+- Shared pages must remain readable and consistent in structure.
+- Theme-specific logos, typography, textures, decorative elements, and interface styling can change.
+- Theme-specific decorative assets must not obscure product information, prices, forms, or checkout controls.
+- A customer changing from Y2K to Alternative while viewing a product or FAQ page should remain on that page.
+- Theme changes should not imply that a different product or bundle has been selected.
+
+**CONFIRMED:** When the customer is on the main entrance/homepage, choosing a door/theme takes them into that aesthetic's homepage.
+
+## 4.3 Entrance Doors
+
+**CONFIRMED:** The main entrance has three memorable, well-designed doors, one for each aesthetic. The user likes the previously designed doors and wants to preserve that direction.
+
+Implementation requirements:
+
+- Build the doors with HTML/CSS (and appropriate code-based effects), not generated static illustrations.
+- The doors should feel authentic to the intended early-web/Y2K experience.
+- Keep the design simple, memorable, and well executed rather than overcomplicated.
+- Each door should communicate its aesthetic clearly.
+- Do not replace them with generic AI-generated graphics.
+- Any small supporting decorative details can be separate assets, but the doors themselves remain coded interface elements.
+
+Once inside a theme, customers should be able to access a subtle theme-change control with small door indicators. This should be present but not compete with the main shopping navigation. A “Go back outside” action returns to the initial door-choice page.
+
+**RECOMMENDED:** Treat the door illustrations, frames, hover states, highlights, and opening animation as front-end components with CSS variables or theme tokens. Maintain a small asset dependency list so that any optional textures can be replaced without rebuilding the door itself.
+
+## 4.4 Cursor Assets
+
+**CONFIRMED:** Cursor design is part of each theme's visual identity.
+
+**RECOMMENDED:** Use custom cursors only where they improve the experience and remain usable. Provide a normal system-cursor fallback, preserve text-selection and resize cursors, and avoid oversized cursor graphics. Check touch devices, where custom cursors do not apply.
+
+Cursor deliverables may include:
+
+- Default pointer.
+- Link/interactive pointer.
+- Optional theme-specific hover variation.
+
+Do not make the cursor a required image dependency for core navigation.
+
+## 4.5 Motion and Transitions
+
+Short theme-specific transitions may reinforce the atmosphere, but should not become a prerequisite for navigation.
+
+**RECOMMENDED:**
+
+- Keep transitions brief and lightweight.
+- Respect `prefers-reduced-motion`.
+- Avoid flashing, rapid strobing, large moving overlays, or animations that delay access to content.
+- Avoid motion that interferes with checkout, form completion, or reading.
+- Use CSS animation for simple interface effects rather than exporting video or large frame sequences.
+- If a decorative animation uses an image asset, provide a static fallback.
+
+Theme-specific examples can be explored only after the core design direction is approved:
+
+- Y2K: a restrained sparkle or glossy highlight.
+- Alternative: a subtle bat, spider, or dark ornamental movement.
+- Fairy: a moth, butterfly, or restrained natural shimmer.
+
+These are examples, not a requirement to include every motif.
+
+# 5. MVP Asset Scope
+
+## 5.1 Required MVP Asset Families
+
+The current production library should prioritize:
+
+1. **Three aesthetic-specific logo systems** — Y2K, Alternative, and Fairy.
+2. **Three distinct homepage hero image systems** — one for each aesthetic.
+3. **Theme-specific supporting homepage imagery**, where needed.
+4. **Theme background textures and visual treatments.**
+5. **Theme-specific decorative motifs and ornaments.**
+6. **Theme-specific typography references and implementation guidance.**
+7. **Theme-specific cursor assets or cursor specifications.**
+8. **Theme-specific UI styling references** for buttons, borders, badges, dividers, and states.
+9. **Product and bundle promotional imagery** for the current catalog.
+10. **Shared functional graphics** needed for the actual storefront, such as payment/trust or navigation icons only where those cannot be handled cleanly with code or an icon set.
+
+The asset library must not be padded with decorative items that do not have an identified use.
+
+## 5.2 Current Product Catalog Visual Support
+
+The current store includes three style-specific style-bundle listings (Y2K, Alternative, Fairy) and one Outfit Bundles listing.
+
+Style-bundle tiers are selectable within each style listing; do not create separate visual listing systems for each size tier.
+
+The Outfit Bundles listing is one listing with a choice of one, two, or three cohesive outfits. Its aesthetic can be curated to the customer's preferences and may blend aesthetics.
+
+**Asset implications:**
+
+- Each of the three style-bundle listings needs imagery that clearly communicates its own aesthetic.
+- Outfit Bundles need imagery that communicates coordinated outfits and customization, without implying that every order is locked to one of the three single-style listings.
+- Product imagery is illustrative and promotional. It must not imply that the exact pictured thrifted/vintage item is guaranteed to be included.
+- If a promotional image shows a complete outfit, avoid presenting it as a guaranteed exact inventory set unless that is explicitly the product being sold.
+- Bundle imagery should communicate the type of experience and aesthetic, not falsely guarantee exact garments.
+
+**CONFIRMED from project requirements:** The physical products are curated clothing bundles; items may be thrifted, vintage, and occasionally new. Listing photos are inspiration, not a promise that the exact pictured pieces will be supplied.
+
+## 5.3 Product-Image Families
+
+For each style listing, plan a small, purposeful set rather than a large pile of near-duplicates:
+
+- Primary listing/cover image.
+- Supporting detail image(s) showing the aesthetic.
+- Optional “how it works” or bundle composition graphic, if it clarifies the product.
+- Optional size/tier graphic, provided it remains accurate and does not create separate listings for each tier.
+
+For Outfit Bundles:
+
+- Primary image communicating coordinated outfits.
+- Supporting image showing the range of possible aesthetic blends.
+- Optional explanatory graphic showing one, two, or three outfits, if the design makes the choice clearer.
+
+**RECOMMENDED:** Use original editorial-style imagery, carefully art-directed collages, or owner-supplied real product photography. Do not rely on generic AI fashion imagery that looks like a mass-market clothing catalog.
+
+**OPEN DECISION:** The final number of images per product listing, image order, and whether any image will be a real photographed sample or an illustrative concept should be confirmed during storefront content planning.
+
+# 6. Phase 2 and Deferred Asset Categories
+
+The following material belongs to a future phase and must be separated from MVP production.
+
+## 6.1 Public Style Quiz — PHASE 2
+
+The public style quiz is deferred. Do not build quiz screens, question assets, quiz collages, result pages, or quiz-specific decorative libraries for the MVP.
+
+When Phase 2 is approved, the quiz may need:
+
+- Unique imagery for each question.
+- Aesthetic collages and fashion-editorial references.
+- Individual clothing and accessory references.
+- Texture and material references.
+- Result-page imagery for each aesthetic.
+- Assets that can be swapped independently without rebuilding the quiz.
+
+The previous requirement that quiz questions should not reuse the same image should be retained as a Phase 2 planning note, not an MVP production task.
+
+## 6.2 Dress-Up Doll/Game — PHASE 2
+
+The dress-up game is deferred. Do not create doll bases, hair layers, clothing layers, shoe assets, game wardrobes, or game interface graphics for the MVP.
+
+If approved later, the game direction should be original and fashion-focused, with a nostalgic dress-up-game feel. It may take inspiration from the broad interaction style of early fashion games, but must not copy protected characters, interfaces, artwork, or proprietary assets.
+
+Future game assets may require:
+
+- Consistent original doll base characters.
+- Body-shape and size options.
+- Skin-tone options.
+- Hair assets and stackable hair layers.
+- Tops, bottoms, dresses, skirts, outerwear, shoes, and accessories.
+- Separate garment assets rather than flattened outfit collages.
+- A defined coordinate, scale, and layering system.
+- Game UI assets and wardrobe navigation.
+- A consistent rendering style.
+
+These are future requirements only. Do not create placeholder game assets now.
+
+## 6.3 Real Clothing Photo-to-Game Conversion — PHASE 2
+
+A possible future feature may convert photographs of real garments into game-ready illustrated clothing assets. This is a software/image-processing feature, not something solved by creating static promotional images.
+
+Do not build or promise this feature in the MVP. If revisited, the future specification must address garment recognition, background removal, preservation of the garment's actual design, transparent output, scale/alignment, user approval, and accuracy limitations.
+
+## 6.4 No Premature Asset Generation
+
+Do not generate assets merely because the original brief listed them. For the current phase, the approved scope is the storefront identity and real ecommerce experience. Keep future categories in the roadmap and folder taxonomy only if useful; do not fill them with placeholders.
+
+# 7. Inspiration-Image Analysis Workflow
+
+The owner may provide reference images, screenshots, links, mood boards, or examples for each aesthetic.
+
+Treat references as evidence of visual direction, not as templates to copy.
+
+Before producing a large batch:
+
+1. Review the supplied references carefully.
+2. Identify recurring palettes, textures, materials, silhouettes, motifs, lighting, styling, typography, and composition.
+3. Separate defining characteristics from details that appear only once.
+4. Identify what belongs to the aesthetic and what is incidental to a particular reference.
+5. Note contradictions between references.
+6. Create or update a concise visual direction sheet for the affected theme.
+7. Identify the exact assets needed for the MVP and where each will be used.
+8. Propose a small first production batch.
+9. Wait for approval before generating a large batch.
+
+When describing references, be specific. Do not rely on vague labels such as “cute,” “edgy,” “dark,” or “aesthetic” without explaining the visual properties that create that impression.
+
+Do not silently blend conflicting directions. Ask a focused clarification if the difference would materially change the final asset.
+
+## 7.1 Reference Analysis Template
+
+For each reference or group of references, record:
+
+- Reference ID and source.
+- Intended theme.
+- What is being referenced (palette, layout, texture, typography, styling, lighting, etc.).
+- Dominant and supporting colors.
+- Materials and surface qualities.
+- Motifs and decorative vocabulary.
+- Subject styling and silhouette.
+- Composition and negative space.
+- Lighting and contrast.
+- Mood and emotional quality.
+- Elements to borrow at the level of direction.
+- Elements not to copy.
+- Potential use in the actual site.
+- Questions or conflicts requiring owner approval.
+
+## 7.2 Reference Integrity
+
+Do not reproduce another brand's logo, distinctive character, copyrighted artwork, or exact website design. References should inform original work.
+
+If an uploaded reference contains a real person, do not assume permission to reuse their likeness in generated promotional imagery. Prefer original models, non-identifiable editorial treatments, or owner-authorized material.
+
+# 8. Asset Creation and Art-Direction Standards
+
+## 8.1 Create Assets for a Defined Placement
+
+Before creating an asset, identify:
+
+- The page or component where it will appear.
+- Its purpose.
+- Whether it is decorative, informational, or functional.
+- Its display dimensions and crop behavior.
+- Whether text will overlay it.
+- Whether it needs a mobile-specific crop.
+- Whether the owner must be able to replace it independently.
+- Whether it needs transparency.
+- Whether it is shared or theme-specific.
+
+Do not create a visually impressive image without knowing how it will be used.
+
+## 8.2 Hero Artwork
+
+Each aesthetic homepage needs a distinct hero visual system.
+
+Hero imagery may be photography, original editorial artwork, a designed collage, or another approved visual approach. Do not assume all three themes must use the same medium.
+
+Requirements:
+
+- Clear focal point.
+- Strong visual identity for the intended theme.
+- Deliberate negative space where the page needs text or calls to action.
+- No embedded fake logo, masthead, headline, or website text unless explicitly requested.
+- Avoid distorted garment details, malformed accessories, unreadable pseudo-text, and obvious generation artifacts.
+- Do not allow the hero to imply that the pictured clothing is guaranteed inventory.
+- Ensure the subject and important visual details survive mobile cropping.
+- Create alternate crops when the desktop and mobile compositions genuinely require them.
+
+**RECOMMENDED:** Keep headline, logo, navigation, and calls to action as real webpage elements rather than baking them into hero images. This preserves responsive behavior, accessibility, and editability.
+
+## 8.3 Logos and Wordmarks
+
+Logo assets should be designed as identity elements, not as decorative posters.
+
+Requirements:
+
+- Readable at actual header size.
+- Legible against the backgrounds where they will be used.
+- Delivered with transparent backgrounds where appropriate.
+- Have a clean, high-resolution source.
+- Have a simplified version if the detailed design does not scale down.
+- Avoid tiny details that disappear at mobile size.
+- Do not use AI-generated pseudo-lettering as a final logo. If image generation is used to explore a concept, recreate or typeset the final wordmark cleanly.
+
+**RECOMMENDED:** Use SVG for final vector logo artwork when feasible, with a PNG/WebP fallback if required by the site.
+
+## 8.4 Decorative Motifs
+
+Create motifs as individual reusable assets where practical. Examples may include:
+
+- Y2K: rhinestone-like hearts, stars, bows, butterflies, gloss details, small glam ornaments.
+- Alternative: chains, hardware, distressed frames, dark ornamental accents, mesh/lace-inspired details.
+- Fairy: moths, butterflies, subtle wings, moon details, natural textures, delicate botanical elements.
+
+These are visual vocabulary examples, not a requirement to generate every object.
+
+Do not use unrelated motifs simply to fill empty space. Each decorative asset must support the theme and remain subordinate to the content.
+
+## 8.5 Backgrounds and Textures
+
+Backgrounds should add atmosphere without damaging legibility.
+
+Create separate assets or CSS-based treatments for:
+
+- Homepage backgrounds.
+- Shared-page background textures.
+- Section backgrounds where needed.
+- Optional image overlays or subtle texture layers.
+
+**RECOMMENDED:** Prefer lightweight CSS textures, gradients, borders, and patterns when they can achieve the desired look more reliably than large raster images. Use image files for textures that genuinely need photographic or illustrated detail.
+
+Do not make large full-screen image backgrounds the only way the site can express a theme.
+
+## 8.6 UI Visual Concepts
+
+Buttons, borders, badges, cards, dividers, and hover states should be implemented as actual interface elements wherever possible.
+
+An asset brief may define their appearance with references or small visual samples, but do not flatten functional UI into a screenshot or image.
+
+Do not bake text into button images. Buttons must remain accessible, responsive, and editable.
+
+## 8.7 Collages
+
+Collages may be useful for product promotion or explaining an aesthetic, but they are not substitutes for individual source assets when separate assets are needed.
+
+For any collage:
+
+- Keep a clear visual hierarchy.
+- Avoid excessive unrelated cutouts.
+- Maintain consistent lighting and scale where the collage implies a shared scene.
+- Do not imply exact included inventory unless the pictured pieces are actually guaranteed.
+- Keep source assets when the collage is built from separate components.
+- Make text editable rather than embedding it in the image wherever practical.
+
+# 9. Technical Production Standards
+
+## 9.1 File Formats
+
+Choose formats according to the intended use:
+
+| Format | Appropriate use |
+|---|---|
+| SVG | Genuine vector logos, icons, simple ornaments, and scalable graphic elements |
+| PNG | Transparent isolated artwork and graphics requiring lossless transparency |
+| WebP | Optimized website imagery and photographic/editorial images where supported |
+| JPEG | Photographic images when transparency is not needed and the workflow calls for it |
+| Source format | Retain the editable original for any artwork that may need meaningful revision |
+
+Do not convert everything to one format regardless of purpose. Keep an approved source file when possible.
+
+## 9.2 Dimensions and Aspect Ratios
+
+Do not choose final pixel dimensions arbitrarily. Define the actual site component dimensions and responsive behavior first.
+
+The dimensions guide must cover:
+
+- Homepage hero — desktop.
+- Homepage hero — mobile crop or mobile-specific composition.
+- Aesthetic logo — header.
+- Aesthetic logo — compact/mobile header.
+- Favicon or small brand mark, if used.
+- Product listing cover.
+- Product supporting images.
+- Outfit Bundle promotional images.
+- Shared page background texture.
+- Decorative motif.
+- Social/promotion crop, if needed for launch marketing.
+
+For each placement, document:
+
+- Recommended pixel dimensions.
+- Aspect ratio.
+- Minimum acceptable source resolution.
+- File format.
+- Transparency requirement.
+- Expected crop mode (`cover`, `contain`, or natural sizing).
+- Focal point or safe area.
+- Mobile-specific behavior.
+- Maximum practical file size target.
+
+**RECOMMENDED:** Supply sufficiently large source images for high-density screens, then generate optimized delivery sizes. Avoid uploading enormous source images directly to the storefront.
+
+**OPEN DECISION:** Final image dimensions must be set against the actual V2 layout and component sizes. Do not treat sample dimensions in a prompt as final until the layout is known.
+
+## 9.3 Responsive Cropping and Focal Points
+
+Every important image must be reviewed at desktop and mobile sizes.
+
+For hero images:
+
+- Identify the primary subject and the safe area.
+- Keep faces, garments, and essential styling away from crop zones.
+- Decide whether mobile should use a different crop or a separate composition.
+- Keep headline and button contrast sufficient.
+- Never allow the image to cover or obscure critical text.
+
+For product images:
+
+- Keep the product/aesthetic focal point visible in the standard listing crop.
+- Ensure detail images are large enough to inspect.
+- Do not crop an image in a way that changes the meaning of what is being shown.
+
+## 9.4 Performance
+
+The website should feel expressive without being slow.
+
+**RECOMMENDED:**
+
+- Optimize raster images before deployment.
+- Use responsive image sizes where the site architecture supports them.
+- Lazy-load below-the-fold imagery.
+- Avoid shipping desktop-only full-resolution files to mobile when a smaller rendition will work.
+- Avoid unnecessarily large background images.
+- Limit simultaneous animations and decorative layers.
+- Prefer CSS for simple effects.
+- Test the actual deployed experience on a phone and a desktop.
+
+No asset should be considered production-ready solely because it looks good at full resolution in an editor.
+
+## 9.5 Accessibility
+
+Visual assets must not make the site harder to use.
+
+- Informational images need meaningful alt text.
+- Purely decorative images should use empty alt text or be implemented as decorative backgrounds.
+- Text over images needs sufficient contrast.
+- Do not rely on color alone to distinguish themes, actions, or statuses.
+- Important text must remain actual text, not text baked into an image.
+- Motion must respect reduced-motion preferences.
+- Cursor customization must not remove standard cursor affordances.
+- Product imagery should not be the only source of essential product information.
+
+# 10. File Organization
+
+Maintain a clear separation between approved MVP assets, drafts, references, and Phase 2 planning. The folder structure should make it obvious what can be used in production now.
+
+## 10.1 Recommended Folder Structure
+
+```text
+SubculturesStyleStudio_AssetLibrary/
+├── 00_Project_Docs/
+│   ├── Asset_Library_Brief_v2.md
+│   ├── Visual_Style_Guide/
+│   │   ├── Y2K_Style_Guide.md
+│   │   ├── Alternative_Style_Guide.md
+│   │   └── Fairy_Style_Guide.md
+│   ├── Asset_Dimensions_Guide.md
+│   ├── Color_Palettes/
+│   └── Asset_Manifest.csv
+├── 01_Brand/
+│   ├── Shared_SUBCULTURES/
+│   │   ├── Wordmark/
+│   │   └── Brand_Reference/
+│   ├── Y2K/
+│   │   ├── Logo/
+│   │   └── Wordmark/
+│   ├── Alternative/
+│   │   ├── Logo/
+│   │   └── Wordmark/
+│   └── Fairy/
+│       ├── Logo/
+│       └── Wordmark/
+├── 02_Website_MVP/
+│   ├── Shared/
+│   │   ├── Icons/
+│   │   └── Common_Decor/
+│   ├── Y2K/
+│   │   ├── Hero/
+│   │   ├── Backgrounds/
+│   │   ├── Decor/
+│   │   ├── Cursors/
+│   │   └── Supporting_Imagery/
+│   ├── Alternative/
+│   │   ├── Hero/
+│   │   ├── Backgrounds/
+│   │   ├── Decor/
+│   │   ├── Cursors/
+│   │   └── Supporting_Imagery/
+│   ├── Fairy/
+│   │   ├── Hero/
+│   │   ├── Backgrounds/
+│   │   ├── Decor/
+│   │   ├── Cursors/
+│   │   └── Supporting_Imagery/
+│   ├── Product_Imagery/
+│   │   ├── Y2K_Style_Bundle/
+│   │   ├── Alternative_Style_Bundle/
+│   │   ├── Fairy_Style_Bundle/
+│   │   └── Outfit_Bundles/
+│   └── Promotions/
+├── 03_References/
+│   ├── Y2K/
+│   ├── Alternative/
+│   ├── Fairy/
+│   ├── Shared_Brand/
+│   └── Approved_Examples/
+├── 80_Phase_2_Planning/
+│   ├── Quiz/
+│   ├── Dress_Up_Game/
+│   └── Garment_Photo_Conversion/
+├── 90_Review/
+│   ├── Needs_Review/
+│   ├── Revision_Requested/
+│   └── Rejected/
+└── 99_Superseded/
+```
+
+This structure is a recommendation. Adapt it to the actual repository and storage workflow, but preserve the separation between MVP production, reference material, and deferred Phase 2 work.
+
+## 10.2 Approved Asset Separation
+
+Never place unreviewed generated assets in a production folder.
+
+Use clear states:
+
+- `PLANNED`
+- `GENERATED`
+- `NEEDS_REVIEW`
+- `REVISION_REQUESTED`
+- `APPROVED`
+- `REJECTED`
+- `SUPERSEDED`
+
+An asset is not approved because it was generated, exported, or added to a folder. It is approved only after the owner has reviewed it and confirmed that it meets the intended use.
+
+# 11. Filename Convention
+
+Use descriptive, stable, human-readable filenames.
+
+Recommended pattern:
+
+`THEME_CATEGORY_DESCRIPTION_VARIANT_VERSION`
+
+Examples:
+
+- `BRAND_SUBCULTURES_WORDMARK_SHARED_V01.svg`
+- `Y2K_LOGO_PRIMARY_V01.svg`
+- `ALT_LOGO_PRIMARY_V01.svg`
+- `FAIRY_LOGO_PRIMARY_V01.svg`
+- `Y2K_HERO_DESKTOP_EDITORIAL_V01.webp`
+- `Y2K_HERO_MOBILE_EDITORIAL_V01.webp`
+- `ALT_HERO_DESKTOP_EDITORIAL_V01.webp`
+- `FAIRY_HERO_DESKTOP_EDITORIAL_V01.webp`
+- `Y2K_BACKGROUND_TEXTURE_SUBTLE_V01.webp`
+- `ALT_DECOR_CHAIN_ORNAMENT_V01.png`
+- `FAIRY_DECOR_MOTH_V01.png`
+- `PRODUCT_STYLE_BUNDLE_Y2K_COVER_V01.webp`
+- `PRODUCT_STYLE_BUNDLE_ALT_COVER_V01.webp`
+- `PRODUCT_STYLE_BUNDLE_FAIRY_COVER_V01.webp`
+- `PRODUCT_OUTFIT_BUNDLE_COVER_V01.webp`
+
+Use stable asset IDs in the manifest. Keep filenames unique and avoid spaces where practical. Do not encode temporary approval status in a way that makes filenames unstable; track status in the manifest.
+
+# 12. Asset Manifest and Metadata
+
+Maintain one master asset manifest in CSV or JSON. The manifest is the source of truth for what exists and where it is used.
+
+Each entry should include:
+
+- Unique asset ID.
+- Filename.
+- Display name.
+- Theme (`Shared`, `Y2K`, `Alternative`, `Fairy`, or `Phase 2`).
+- Asset category.
+- Intended page/component.
+- Intended use.
+- MVP or Phase 2 classification.
+- File format.
+- Pixel dimensions.
+- Aspect ratio.
+- File size.
+- Transparency status.
+- Source/original file location.
+- Version.
+- Status.
+- Approval date or review note.
+- Related reference IDs.
+- Creator/source.
+- Usage rights or license information.
+- Alt text or decorative status.
+- Crop/focal-point notes.
+- Replacement instructions.
+- Revision notes.
+
+Do not record an asset as existing unless the file exists at the recorded path. Do not mark an asset approved unless the owner has reviewed it.
+
+## 12.1 Manifest Example
+
+| Asset ID | Theme | Category | Filename | Use | Phase | Status |
+|---|---|---|---|---|---|---|
+| BRAND-001 | Shared | Wordmark | `BRAND_SUBCULTURES_WORDMARK_SHARED_V01.svg` | Shared brand identity | MVP | Planned |
+| Y2K-001 | Y2K | Logo | `Y2K_LOGO_PRIMARY_V01.svg` | Y2K header/homepage | MVP | Planned |
+| ALT-001 | Alternative | Logo | `ALT_LOGO_PRIMARY_V01.svg` | Alternative header/homepage | MVP | Planned |
+| FAIRY-001 | Fairy | Logo | `FAIRY_LOGO_PRIMARY_V01.svg` | Fairy header/homepage | MVP | Planned |
+| Y2K-002 | Y2K | Hero | `Y2K_HERO_DESKTOP_EDITORIAL_V01.webp` | Y2K homepage | MVP | Planned |
+
+This is an example of the manifest format, not a claim that these files have already been created.
+
+# 13. Color Palette and Typography Documentation
+
+## 13.1 Color Palette Library
+
+Maintain a palette file for each aesthetic and a small shared brand palette where required.
+
+Each color entry should include:
+
+- Name.
+- HEX value.
+- Theme association.
+- Intended role (background, surface, text, accent, border, highlight).
+- Contrast/accessibility notes.
+- Whether it is a primary, secondary, or occasional accent.
+- Example usage.
+
+Do not invent final HEX values before reference analysis and owner review. Palette values should be derived from the approved visual direction and tested against actual interface text.
+
+## 13.2 Typography Guide
+
+For each theme, document:
+
+- Primary display typeface.
+- Body typeface.
+- Optional accent typeface.
+- Weight and style usage.
+- Heading hierarchy.
+- Button and navigation treatment.
+- Letter spacing and text transformation.
+- Fallback stack.
+- License/source and web-use permission.
+- Readability and mobile behavior.
+
+**RECOMMENDED:** Prefer fonts with clear web licensing and reliable loading. Keep body text highly readable even when display typography is expressive. Do not use a decorative font for long paragraphs, product details, checkout fields, or form labels if it harms legibility.
+
+**OPEN DECISION:** Final font families should be selected from visual references and checked against licensing, load performance, and actual page rendering.
+
+# 14. Product Photography and Promotional Image Rules
+
+## 14.1 Truthful Representation
+
+Product imagery is especially important because the business sells curated physical clothing rather than mass-produced identical sets.
+
+- Do not imply that an exact photographed garment is guaranteed if the listing is for a curated bundle.
+- Clearly distinguish aesthetic inspiration from actual inventory photography.
+- Do not create fake customer reviews, fake packaging photos, fake order screenshots, or fabricated product claims.
+- Do not use generated images to represent a specific real item that is not actually available.
+- If real inventory photography is used, keep it separate from illustrative promotional imagery.
+- If an image is a conceptual styling example, label it appropriately in the product page copy.
+
+## 14.2 Style Bundle Imagery
+
+Create a distinct visual identity for each style-bundle listing:
+
+- Y2K imagery should read as pink/glam early-2000s fashion.
+- Alternative imagery should read as goth/punk/grunge/emo fashion, not horror.
+- Fairy imagery should read as fairy grunge/soft goth/earthy goth hippie, not generic boho.
+
+Do not create separate product listing image systems for each tier. Tier choices belong within the style listing.
+
+## 14.3 Outfit Bundle Imagery
+
+Outfit Bundles are a single product listing where the customer selects one, two, or three cohesive outfits. The customer's aesthetic preferences can be blended.
+
+Images should communicate:
+
+- Cohesion across the pieces in an outfit.
+- The possibility of combining aesthetic influences.
+- The fact that this is an outfit-focused product, distinct from a broader style bundle.
+- Styling flexibility without promising exact garments.
+
+Avoid showing a single rigid aesthetic as though all Outfit Bundle orders must look the same.
+
+## 14.4 Social and Campaign Assets
+
+Social assets may be produced as needed for actual campaigns. They should use the approved theme identity and should not introduce a fourth visual identity without approval.
+
+**OPEN DECISION:** The exact social platform sizes, recurring content templates, and launch campaign inventory are not finalized in this brief. Define them when the marketing workflow is ready.
+
+# 15. Theme-Specific Art Direction Sheets
+
+Before full production, create one approved visual direction sheet per aesthetic. Each sheet should include:
+
+- Approved palette.
+- Typography direction.
+- Logo concept and usage.
+- Homepage hero direction.
+- Background/texture references.
+- Motif vocabulary.
+- Photography/illustration treatment.
+- UI styling references.
+- Cursor direction.
+- What to avoid.
+- Approved reference images.
+- Current asset needs.
+- Outstanding decisions.
+
+## 15.1 Y2K Sheet Must Answer
+
+- How glossy versus soft should the pink palette feel?
+- How much rhinestone/glitter detail is enough?
+- What balance of fashion-editorial imagery and early-web nostalgia is right?
+- Which cyber accents, if any, are appropriate?
+- How does the page stay glamorous without becoming generic chrome futurism?
+
+## 15.2 Alternative Sheet Must Answer
+
+- What balance of goth, punk, grunge, and emo should dominate?
+- How distressed should textures be?
+- How much dark romantic detail is appropriate?
+- How will the page remain readable and fashion-focused?
+- Which motifs feel authentic rather than Halloween-like?
+
+## 15.3 Fairy Sheet Must Answer
+
+- What balance of fairy grunge, soft goth, earthy goth hippie, and witchy detail is right?
+- How muted and shadowy should the palette be?
+- How much natural imagery is appropriate?
+- Which fairy details feel atmospheric rather than cute or cheesy?
+- How will the visual identity avoid generic beige boho and cottagecore?
+
+Do not treat these questions as a demand for a long questionnaire every time. Use the reference material first; ask only what remains genuinely unresolved.
+
+# 16. Quality-Control Checklist
+
+Every asset intended for production should be reviewed against the following checklist.
+
+## Visual Direction
+
+- [ ] Clearly belongs to the intended theme.
+- [ ] Does not drift into a prohibited neighboring aesthetic.
+- [ ] Fits the approved art direction sheet.
+- [ ] Has a clear focal point and intentional composition.
+- [ ] Does not contain obvious generation artifacts.
+- [ ] Does not include accidental text, watermarks, signatures, or unrelated logos.
+- [ ] Does not copy a protected character, logo, or distinctive artwork.
+
+## Actual Usability
+
+- [ ] Intended page/component is identified.
+- [ ] Correct aspect ratio and dimensions are available.
+- [ ] Desktop rendering has been checked.
+- [ ] Mobile rendering/crop has been checked.
+- [ ] Text overlay remains readable, if applicable.
+- [ ] Image does not falsely represent guaranteed inventory.
+- [ ] Asset can be replaced without redesigning unrelated parts of the site.
+
+## Technical Quality
+
+- [ ] Correct file format.
+- [ ] Transparent background works where required.
+- [ ] File size is optimized.
+- [ ] Filename follows the convention.
+- [ ] Manifest entry is complete.
+- [ ] Source file or provenance is recorded.
+- [ ] Usage rights are known.
+- [ ] Alt text/decorative status is documented.
+- [ ] Version and approval status are accurate.
+
+Do not approve an asset with unresolved issues simply to complete a batch.
+
+# 17. Asset Replacement and Owner Workflow
+
+The owner must be able to swap major visual assets—especially homepage heroes and product images—without needing to edit application logic.
+
+**RECOMMENDED implementation approach:**
+
+- Keep content assets in predictable, theme-specific locations.
+- Use stable asset keys or a simple asset manifest/configuration in the site.
+- Keep asset selection separate from layout and business logic.
+- Avoid hardcoding the same image path in multiple unrelated components.
+- Document the exact file to replace and any required dimensions.
+- Use a preview/review process before publishing a replacement.
+- Keep the prior approved version available for rollback.
+
+For each replaceable asset, document:
+
+- Asset key or role.
+- Current file path.
+- Required aspect ratio/dimensions.
+- Supported format.
+- Whether transparency is required.
+- Whether a mobile-specific version exists.
+- Where the asset appears.
+- How to preview it.
+- How to revert to the prior version.
+
+A replacement workflow should not require rebuilding the entire visual identity. However, if the replacement changes the composition or focal point, the page layout may need a deliberate adjustment.
+
+# 18. Copyright, Licensing, and Provenance
+
+The asset library must distinguish original work, licensed work, owner-provided references, and generated explorations.
+
+For every production asset, record:
+
+- Creator or source.
+- Creation method (original design, commissioned, generated, licensed, owner-provided).
+- License or permission status.
+- Any attribution requirement.
+- Whether commercial website use is permitted.
+- Whether modification is permitted.
+- Whether the asset includes a recognizable person's likeness or a third-party brand.
+
+Do not assume that an image found online is free to use. Do not copy logos, brand marks, fashion campaigns, or distinctive artwork. Use references to understand visual direction and create original compositions.
+
+Generated imagery should be reviewed for accidental brand marks, recognizable protected characters, pseudo-text, and other unwanted elements before approval.
+
+# 19. Production Sequence
+
+Do not attempt to generate the entire library at once. Work in small reviewable batches.
+
+## Stage 1 — Confirm References and Visual Foundations
+
+1. Collect and review current Y2K, Alternative, and Fairy references.
+2. Separate references by intended use (logo, hero, texture, typography, product image).
+3. Draft the three art direction sheets.
+4. Identify conflicts and ask for clarification.
+5. Propose initial logo and hero directions.
+6. Confirm the asset taxonomy, manifest, and dimensions guide.
+
+**Exit condition:** The owner approves the direction for all three themes or explicitly approves proceeding theme by theme.
+
+## Stage 2 — Logo Exploration
+
+1. Explore logo/wordmark directions for each aesthetic.
+2. Ensure the SUBCULTURES relationship is clear.
+3. Test the logo at real header size.
+4. Test on intended light and dark backgrounds.
+5. Refine the chosen direction.
+6. Recreate final lettering cleanly in vector/editable form where possible.
+
+**Exit condition:** Three approved aesthetic-specific logo treatments and any required shared wordmark assets exist as real files.
+
+## Stage 3 — Homepage Hero Exploration
+
+1. Create a distinct hero direction for Y2K.
+2. Create a distinct hero direction for Alternative.
+3. Create a distinct hero direction for Fairy.
+4. Review each at desktop and mobile dimensions.
+5. Test crop, focal point, text placement, and legibility.
+6. Produce final exports and record them in the manifest.
+
+**Exit condition:** Each homepage has an approved, usable hero asset or approved non-image visual composition.
+
+## Stage 4 — Theme Support Assets
+
+For each theme, create only the assets the actual pages need:
+
+- Backgrounds/textures.
+- Supporting imagery.
+- Decorative motifs.
+- Cursor assets/specifications.
+- Optional transition details.
+- UI styling references.
+
+Review in the actual website rather than approving assets only in isolation.
+
+**Exit condition:** Each theme has a coherent visual system across the homepage and shared pages.
+
+## Stage 5 — Product Imagery
+
+1. Create or select the Y2K Style Bundle image set.
+2. Create or select the Alternative Style Bundle image set.
+3. Create or select the Fairy Style Bundle image set.
+4. Create or select the Outfit Bundles image set.
+5. Confirm images do not imply guaranteed exact inventory.
+6. Test the listing cards and product-detail page crops.
+
+**Exit condition:** Every current product listing has accurate, approved visual content.
+
+## Stage 6 — Launch Polish and Ongoing Maintenance
+
+- Check image performance and mobile behavior.
+- Confirm alt text and decorative handling.
+- Confirm owner replacement workflow.
+- Complete manifest metadata.
+- Archive superseded assets.
+- Keep Phase 2 requests separate.
+
+## Stage 7 — Phase 2 Planning Only
+
+When the owner explicitly reopens Phase 2, create separate briefs for the public quiz, dress-up game, and any garment-photo conversion feature. Do not let these deferred projects expand the MVP asset workload.
+
+# 20. How the Assistant or Asset-Production Collaborator Should Work
+
+Act as a collaborative art director and production asset librarian.
+
+## Required Working Behavior
+
+- Analyze references before generating.
+- Use the current brief as the controlling creative direction.
+- Preserve the difference between Y2K and cyber.
+- Do not turn Alternative into horror or Halloween.
+- Do not turn Fairy into generic boho, cottagecore, or cute fantasy.
+- Treat each homepage as a distinct aesthetic identity, not a recolored template.
+- Keep SUBCULTURES as the shared brand thread while allowing each aesthetic its own logo.
+- Do not revive the three-doll brand concept unless the owner explicitly changes the direction.
+- Do not generate static door illustrations; the doors are coded HTML/CSS components.
+- Do not create quiz, doll, game, or garment-conversion assets for the MVP.
+- Generate assets for actual placements and use cases.
+- Prefer individually usable assets over flattened composites when reuse is expected.
+- Keep text editable wherever possible.
+- Track generated and approved assets in the manifest.
+- Do not claim that files have been saved, organized, approved, or completed unless the files actually exist and have been reviewed.
+- Flag technical limitations honestly, including transparent-background quality, image export formats, and responsive crop limitations.
+- If a tool cannot produce the required file format or dimensions, explain the limitation and propose a practical conversion workflow.
+- Do not generate large batches without approval of the visual direction.
+
+## Prompt-Writing Standards
+
+When preparing image-generation prompts:
+
+1. Name the exact theme and define it using the controlling language in this brief.
+2. State the intended website placement and aspect ratio.
+3. Describe subject, styling, palette, lighting, composition, and negative space.
+4. Specify what must not appear.
+5. State whether text is prohibited.
+6. State whether the output needs a transparent background.
+7. Ask for a clean, original design rather than imitation of a named brand or protected character.
+8. Request enough composition flexibility for responsive cropping.
+9. Generate a small number of meaningful variations rather than many near-identical images.
+10. Review the output against the quality-control checklist before calling it complete.
+
+Do not assume that an image-generation tool can deliver exact typography, perfect logos, exact garment details, or production-ready vector files. Use the appropriate design/editing process for those outputs.
+
+# 21. Outstanding Decisions and Items to Verify
+
+The following are not silently decided by this brief:
+
+1. **Final logo designs:** Exact lettering, typefaces, and visual construction for each theme.
+2. **Hero medium:** Whether each theme uses photography, generated editorial artwork, a collage, or another treatment.
+3. **Final palettes:** Exact HEX values and contrast-tested combinations.
+4. **Typography:** Final font families and their licensing.
+5. **Asset dimensions:** Final pixel sizes after the V2 layout is confirmed.
+6. **Product image counts:** Exact number and order of images per listing.
+7. **Mobile hero strategy:** Separate mobile images versus responsive crops.
+8. **Cursor implementation:** Which custom cursor states are worth implementing and which should use standard browser cursors.
+9. **Transition effects:** Which, if any, are approved for launch.
+10. **Promotional asset needs:** Launch social sizes and campaign templates.
+11. **Asset hosting and replacement details:** Final repository paths and the exact owner-facing replacement workflow.
+
+These decisions should be resolved when the relevant production stage begins. Do not block unrelated work unnecessarily.
+
+# 22. Definition of Done
+
+The MVP asset library is ready when:
+
+- [ ] The Y2K, Alternative, and Fairy art direction sheets are approved.
+- [ ] Each aesthetic has its own approved logo treatment.
+- [ ] Each aesthetic has a distinct homepage hero direction and usable responsive asset(s).
+- [ ] Theme backgrounds, typography, decorative details, and UI treatments are documented and implemented as appropriate.
+- [ ] The coded three-door entrance is preserved as an HTML/CSS implementation, not replaced with static generated artwork.
+- [ ] Shared pages can change theme styling without changing page location or functionality.
+- [ ] Current product listings have accurate, approved imagery.
+- [ ] Product imagery does not promise exact one-of-a-kind inventory unless it is an actual photographed item being sold.
+- [ ] All production assets have clear filenames and manifest entries.
+- [ ] Approved assets are separated from drafts, rejected assets, and Phase 2 planning.
+- [ ] Desktop and mobile crops have been checked.
+- [ ] Performance and accessibility requirements have been reviewed.
+- [ ] The owner can replace major images without editing unrelated application logic.
+- [ ] Source/provenance and usage rights are recorded.
+- [ ] No deferred quiz or game assets have been mistakenly treated as MVP requirements.
+
+The purpose of this library is to give SubculturesStyleStudio three unmistakable aesthetic identities, tied together by the SUBCULTURES brand, while supporting a functional, maintainable ecommerce storefront. The visual work should be expressive and distinctive, but every production asset must have a real purpose in the current site.

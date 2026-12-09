@@ -1,0 +1,6 @@
+{
+  "name": "SUBCULTURES — SubculturesStyleStudio",
+  "description": "Custom-curated Y2K, Alternative, and Fairy fashion bundles with three distinct early-2000s aesthetic worlds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

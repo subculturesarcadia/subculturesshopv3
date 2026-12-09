@@ -1,0 +1,1882 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2709
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww16200\viewh15120\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 # SUBCULTURES SHOP\
+# ADMIN DASHBOARD & SHOPPING WORKFLOW SPECIFICATION\
+\
+**Document type:** Product Requirements Document (PRD) + Interaction Specification  \
+**Project:** Subcultures Shop / Subcultures Style Studio  \
+**Version:** 2.0  \
+**Status:** Initial-build specification  \
+**Companion document:** `Subcultures_Shop_Master_Project_Blueprint_v2.md`  \
+**Purpose:** Define the private owner-facing application used to review orders, understand customer preferences, source individual pieces, track fulfillment, and manage completed orders.\
+\
+---\
+\
+# 1. DOCUMENT PURPOSE AND AUTHORITY\
+\
+This document expands the Admin Dashboard requirements in the Master Project Blueprint into a buildable specification. It defines the information architecture, screens, data relationships, interactions, operational logic, responsive behavior, and acceptance criteria for the owner-facing side of Subcultures Shop.\
+\
+The Admin Dashboard is not a separate ecommerce product and is not a second independent application. It is a protected part of the same project, using the same backend and database as the public storefront.\
+\
+The dashboard should feel like a purpose-built work tool. It does not need to imitate the public storefront's elaborate aesthetic. It should be visually cohesive with the Subcultures brand while prioritizing clarity, speed, accuracy, and ease of use.\
+\
+This document must be read alongside the Master Project Blueprint. If a detail is already defined there, this document expands how that requirement should work rather than silently changing it.\
+\
+## 1.1 Requirement labels\
+\
+Use the following labels when interpreting this specification:\
+\
+- **CONFIRMED:** Explicitly requested or approved by the owner.\
+- **REQUIRED:** Necessary for the defined workflow to function correctly.\
+- **RECOMMENDED:** A proposed implementation choice that supports the confirmed requirements.\
+- **OPEN DECISION:** Requires owner confirmation before it is treated as final.\
+- **FUTURE:** Deliberately deferred; do not build it in the initial release unless separately approved.\
+- **OUT OF SCOPE:** Must not be added to the initial build.\
+\
+Do not silently turn a recommendation into a confirmed business rule.\
+\
+## 1.2 Core operating principle\
+\
+The dashboard must help the owner answer three questions quickly:\
+\
+1. **What orders need attention right now?**\
+2. **What exact items do I still need to find, and for which customers?**\
+3. **What do I need to know about each customer to choose the right pieces?**\
+\
+The Shop tab is the fast, mobile-first sourcing interface. The Order Detail page is the complete customer/order record. They must be connected: the owner should be able to move from a shopping need directly to the relevant order and its inspiration images without searching for the order again.\
+\
+---\
+\
+# PART I \'97 PRODUCT AND ARCHITECTURE\
+\
+# 2. PRODUCT STRUCTURE AND SCOPE\
+\
+## 2.1 One integrated application\
+\
+**CONFIRMED:** The Admin Dashboard should be part of the existing Subcultures Shop project.\
+\
+Recommended route structure:\
+\
+| Route | Purpose |\
+|---|---|\
+| `/admin` | Dashboard overview |\
+| `/admin/orders` | All orders |\
+| `/admin/orders/:id` | Full order detail |\
+| `/admin/shop` | Mobile-first sourcing / Shop mode |\
+| `/admin/archive` | Fulfilled orders |\
+| `/admin/settings` | Owner-facing operational settings, only where needed |\
+\
+The precise route names may change to match the existing application, but the functional separation should remain.\
+\
+The public storefront and private dashboard may have different layouts and navigation. They must share the same backend services and data model.\
+\
+Do not build:\
+- A second independent database for the dashboard.\
+- A separate standalone shopping app with duplicated order data.\
+- A second manual order-entry system that competes with Stripe/webhook order creation.\
+- A parallel copy of customer questionnaire responses.\
+\
+## 2.2 Initial-build scope\
+\
+The initial Admin Dashboard must include:\
+\
+- Private owner authentication.\
+- Dashboard overview and order counts.\
+- Active/current order list.\
+- Full order detail page.\
+- Customer and shipping information.\
+- Questionnaire Part 1 and Part 2 responses.\
+- Customer inspiration images and Pinterest links.\
+- Individual required-item records.\
+- Per-item obtained/not-obtained tracking.\
+- Item notes.\
+- Fulfillment deadline and status indicators.\
+- Aggregated Shop tab.\
+- Group drill-down and customer/order associations.\
+- Direct navigation from Shop needs to the relevant order.\
+- Fulfilled archive.\
+- Manual deletion of archived orders, with safeguards.\
+- Basic operational history/audit records for important actions.\
+\
+## 2.3 Explicitly deferred features\
+\
+The public style quiz and dress-up doll/game are Phase 2. They are not part of this dashboard build. The architecture should not prevent their later addition, but do not create empty placeholder screens, nonfunctional controls, or premature game/quiz administration features.\
+\
+If future quiz results are later added to orders, the dashboard should be able to display the resulting stored information without requiring the order system to be rebuilt. That is an architectural consideration, not a request to build the quiz now.\
+\
+---\
+\
+# PART II \'97 NAVIGATION AND GLOBAL INTERFACE\
+\
+# 3. DASHBOARD INFORMATION ARCHITECTURE\
+\
+## 3.1 Primary navigation\
+\
+The dashboard should use a small, persistent navigation system with these primary destinations:\
+\
+1. **Overview** \'97 immediate business and fulfillment snapshot.\
+2. **Orders** \'97 active and searchable order list.\
+3. **Shop** \'97 mobile-first grouped sourcing workflow.\
+4. **Archive** \'97 fulfilled orders and historical records.\
+\
+Settings may be included if required for authentication, owner profile, or operational configuration. Avoid adding settings categories that have no real function.\
+\
+On desktop, navigation may appear as a sidebar or top navigation. On mobile, use a compact navigation pattern that keeps Shop easy to reach. Shop should never be buried several taps deep.\
+\
+## 3.2 Global header\
+\
+The header should provide:\
+- Subcultures Shop/admin identity.\
+- Current section name.\
+- A clear indication that the owner is in the private dashboard.\
+- A way to navigate between the main dashboard sections.\
+- Owner account/logout control.\
+\
+Avoid cluttering the header with metrics that already appear on the current screen.\
+\
+## 3.3 Consistent order identity\
+\
+Every dashboard surface that references an order should use the same order number format and link behavior.\
+\
+The order number should be visually prominent enough to identify an order quickly. Customer name should be displayed alongside it where appropriate.\
+\
+Do not rely on customer name alone as an identifier; multiple customers may share a name.\
+\
+## 3.4 Global status language\
+\
+Use the same wording and visual treatment throughout the dashboard:\
+\
+**Fulfillment stages**\
+- Awaiting Questionnaire\
+- Ready to Shop\
+- Shopping / Sourcing\
+- Ready to Ship\
+- Fulfilled\
+- Archived (historical storage state)\
+\
+**Deadline indicators**\
+- On Track\
+- Due Soon\
+- Overdue\
+\
+Deadline indicators are separate from fulfillment stages. An order can be in Shopping / Sourcing and also be Due Soon or Overdue.\
+\
+**Questionnaire states**\
+- Part 1 Not Started\
+- Part 1 In Progress\
+- Part 1 Submitted\
+- Part 2 Not Started / Available\
+- Part 2 In Progress\
+- Part 2 Submitted\
+- Late Submission (additional flag, not a replacement for submission state)\
+\
+**Item acquisition states**\
+- Needed\
+- Obtained\
+- Unassigned (only for a sourced physical item that has not yet been allocated to an order)\
+\
+Do not invent additional customer-facing states unless required.\
+\
+## 3.5 Visual design principles\
+\
+The admin UI should:\
+- Use clear hierarchy and restrained decoration.\
+- Make urgent information obvious without making every element look urgent.\
+- Use readable typography and strong contrast.\
+- Use consistent status labels and icons.\
+- Keep important information visible without excessive scrolling.\
+- Avoid tiny controls, dense tables, and hover-only interactions.\
+- Be usable on a phone while shopping in a store.\
+- Preserve the Subcultures identity without sacrificing usability.\
+\
+The public theme selector should not compromise the private dashboard's readability. It is acceptable for the admin area to use a stable, neutral admin presentation rather than changing its layout dramatically with each storefront theme.\
+\
+---\
+\
+# PART III \'97 OVERVIEW\
+\
+# 4. DASHBOARD OVERVIEW SCREEN\
+\
+## 4.1 Purpose\
+\
+The Overview is the owner's operational home screen. It should answer, at a glance:\
+- How many orders are active?\
+- How many are waiting on questionnaire information?\
+- How many are being sourced?\
+- How many are ready to ship?\
+- Which orders are due soon?\
+- Which orders are overdue?\
+- What should be handled next?\
+\
+It should not become a decorative analytics page. Prioritize actions and order attention over vanity statistics.\
+\
+## 4.2 Summary metrics\
+\
+Display live counts for:\
+\
+- Total active orders.\
+- Awaiting Questionnaire.\
+- Ready to Shop.\
+- Shopping / Sourcing.\
+- Ready to Ship.\
+- Due Soon.\
+- Overdue.\
+- Fulfilled / archived count, if useful.\
+\
+Counts must be calculated from current order records. They must not be hardcoded or manually maintained.\
+\
+Clicking a metric should take the owner to the relevant filtered order list.\
+\
+For example:\
+- Clicking Overdue opens the order list filtered to overdue orders.\
+- Clicking Ready to Ship opens orders whose required items have all been obtained but which have not yet been manually fulfilled.\
+- Clicking Awaiting Questionnaire opens orders with the relevant incomplete questionnaire state.\
+\
+## 4.3 Priority order list\
+\
+Show a compact list of orders needing attention. Recommended priority:\
+\
+1. Overdue orders.\
+2. Due Soon orders.\
+3. Orders approaching their deadline that are still waiting on essential questionnaire information.\
+4. Orders with unresolved sourcing needs.\
+5. Orders Ready to Ship.\
+\
+The priority algorithm must not hide an order merely because it has a later due date. The full order list remains available.\
+\
+Each priority row should show:\
+- Order number.\
+- Customer name.\
+- Product type and style.\
+- Due date/countdown.\
+- Fulfillment stage.\
+- Item acquisition progress.\
+- Questionnaire completion indicator.\
+- Relevant warning, if any.\
+\
+Clicking a row opens the full order detail page.\
+\
+## 4.4 Quick actions\
+\
+The Overview may provide shortcuts such as:\
+- Open Orders.\
+- Open Shop.\
+- View Due Soon.\
+- View Overdue.\
+- View Ready to Ship.\
+\
+Do not place destructive actions such as permanent deletion on the Overview.\
+\
+## 4.5 Empty state\
+\
+If there are no orders, show a useful, calm empty state explaining that paid orders will appear here after successful checkout confirmation. Do not show fake example orders as if they were real.\
+\
+---\
+\
+# PART IV \'97 ORDER MANAGEMENT\
+\
+# 5. ORDER LIST\
+\
+## 5.1 Purpose\
+\
+The Orders screen is the searchable, filterable working list of customer orders. It is the main place to locate a particular order outside the Shop workflow.\
+\
+## 5.2 Required order information\
+\
+Each order row/card must display:\
+\
+- Order number.\
+- Customer name.\
+- Product name/type.\
+- Product family: Style Bundle, Outfit Bundle, or another active product type.\
+- Selected style/aesthetic or style blend.\
+- Tier or outfit quantity.\
+- Order date.\
+- Questionnaire progress.\
+- Fulfillment stage.\
+- Clothing acquisition count.\
+- Accessory acquisition count.\
+- Fulfillment due date.\
+- Days remaining or overdue duration.\
+- Due Soon / Overdue indicator, when applicable.\
+\
+Use the actual product and order snapshots. Do not infer the product from a style label alone.\
+\
+## 5.3 Search\
+\
+The owner should be able to search by:\
+- Order number.\
+- Customer name.\
+- Customer email.\
+\
+Search should tolerate reasonable formatting differences, such as uppercase/lowercase and surrounding whitespace.\
+\
+Do not expose this search publicly.\
+\
+## 5.4 Filters\
+\
+Provide useful filters:\
+- Active orders.\
+- All orders.\
+- Awaiting Questionnaire.\
+- Ready to Shop.\
+- Shopping / Sourcing.\
+- Ready to Ship.\
+- Due Soon.\
+- Overdue.\
+- Fulfilled / Archived.\
+- Product family.\
+- Style/aesthetic.\
+\
+If filter combinations are supported, they should combine predictably rather than silently replacing one another.\
+\
+## 5.5 Sorting\
+\
+Recommended sorting options:\
+- Deadline: soonest first.\
+- Oldest order first.\
+- Newest order first.\
+- Customer name.\
+- Fulfillment stage.\
+\
+Default order should prioritize operational urgency, with overdue and due-soon orders easy to find.\
+\
+## 5.6 Order card interaction\
+\
+The whole order row/card may be clickable, but embedded controls must not accidentally trigger navigation.\
+\
+The owner should be able to open an order from:\
+- The Orders list.\
+- Overview priority list.\
+- Shop tab drill-down.\
+- Search results.\
+- Archive.\
+\
+---\
+\
+# 6. ORDER DETAIL PAGE\
+\
+## 6.1 Purpose\
+\
+The Order Detail page is the complete working record for one order. It should contain everything the owner needs to curate, source, and fulfill that customer's purchase.\
+\
+It is the authoritative place to review:\
+- Customer identity and shipping details.\
+- Purchased product and selected options.\
+- Questionnaire answers.\
+- Inspiration images.\
+- Pinterest boards.\
+- Individual required items.\
+- Acquisition status.\
+- Private notes.\
+- Fulfillment history.\
+\
+The Shop tab is a fast view, not a replacement for this page.\
+\
+## 6.2 Recommended page structure\
+\
+Organize the page into clear sections. A suggested order:\
+\
+1. Order header and status.\
+2. Customer and shipping information.\
+3. Product and purchase summary.\
+4. Fulfillment deadline and progress.\
+5. Questionnaire responses.\
+6. Inspiration images and Pinterest links.\
+7. Required item checklist.\
+8. Private notes.\
+9. Order activity/history.\
+\
+Sections may be collapsible on mobile, but essential information should not be hidden by default in a confusing way. The owner should be able to jump directly to the inspiration images and required items.\
+\
+## 6.3 Order header\
+\
+Display:\
+- Order number.\
+- Customer name.\
+- Product name.\
+- Style or blend.\
+- Order date.\
+- Current fulfillment stage.\
+- Deadline indicator.\
+- Countdown or overdue duration.\
+\
+The owner should be able to understand the order's urgency without scrolling.\
+\
+## 6.4 Customer and shipping information\
+\
+Display:\
+- Purchaser/customer name.\
+- Purchaser email.\
+- Shipping recipient name, if different.\
+- Full shipping address.\
+- Any shipping details captured during checkout.\
+\
+Do not assume the billing and shipping names or addresses are identical.\
+\
+Where useful, provide a copy-address action. It must copy the exact displayed shipping address and provide normal success/failure feedback.\
+\
+Customer data must remain private to authorized dashboard access.\
+\
+## 6.5 Product and purchase summary\
+\
+Display a clear snapshot of what was purchased:\
+- Product family.\
+- Style Bundle or Outfit Bundle.\
+- Selected aesthetic or blend.\
+- Tier or outfit count.\
+- Price paid.\
+- Order/payment status.\
+- Purchase date.\
+- Any selected options captured at checkout.\
+\
+The order must retain a snapshot of the product configuration at purchase time. If the public product listing changes later, historical orders must not silently change.\
+\
+For Outfit Bundles, display each outfit as a separate sub-section or identifiable group, because each outfit can have its own aesthetic, inspiration uploads, and preferences.\
+\
+## 6.6 Fulfillment deadline\
+\
+Display:\
+- Original successful order/paid timestamp.\
+- Due date: 21 calendar days after successful order placement.\
+- Current countdown, while within the deadline.\
+- Due Soon state beginning five days before the due date.\
+- Overdue state after the due date passes.\
+- Fulfillment stage.\
+\
+The countdown is derived from timestamps. Do not store a manually edited number of days remaining.\
+\
+Overdue orders remain visibly overdue until the owner manually marks the order fulfilled. Do not automatically mark an order fulfilled because its due date has passed.\
+\
+## 6.7 Questionnaire responses\
+\
+Display Part 1 and Part 2 distinctly.\
+\
+**Part 1 \'97 Essential Curation Questionnaire**\
+- Show every submitted answer in a readable format.\
+- Preserve the customer's exact free-text response.\
+- Clearly distinguish unanswered questions from questions the customer intentionally skipped, where that distinction is available.\
+- Show the submission timestamp.\
+- Show whether the response was submitted late.\
+\
+**Part 2 \'97 Additional Customization**\
+- Show whether Part 2 has been started or submitted.\
+- Show all ranking/slider answers.\
+- Show the customer's primary and secondary style preferences, if captured.\
+- Preserve free-text descriptions.\
+- Show its submission timestamp.\
+- Make clear when Part 2 is optional and has not been completed.\
+\
+Do not hide a customer's free-text answer because a structured field is also populated. Structured answers help filtering; free text preserves nuance.\
+\
+## 6.8 Inspiration images and Pinterest links\
+\
+**CONFIRMED:** The owner must be able to view all customer-uploaded images from the Order Detail page.\
+\
+The image section must:\
+- Display every successfully uploaded image associated with the order.\
+- Show which questionnaire stage the image came from, where relevant.\
+- Show which outfit it belongs to for an Outfit Bundle.\
+- Preserve the original filename or a useful display label.\
+- Allow the owner to open a larger view.\
+- Make it possible to move between images without losing their order/outfit context.\
+- Display Pinterest board links as clickable links.\
+- Make it obvious if a file upload failed or was not completed.\
+\
+**Upload allowances:**\
+- Style Bundle: up to five inspiration images for the order.\
+- Outfit Bundle: up to five inspiration images per outfit.\
+- Pinterest board link may also be supplied.\
+- Uploads and links are optional.\
+\
+Do not display public or permanent Google Drive sharing links. Image access must be mediated by an authorized server-side process. The browser must not receive credentials or unrestricted Drive access.\
+\
+For Outfit Bundles, images must be grouped under the correct outfit. Never mix inspiration from Outfit 1 with Outfit 2 or Outfit 3.\
+\
+The image viewer should support:\
+- Enlarged preview.\
+- Previous/next image navigation where practical.\
+- Visible order number and outfit label.\
+- Close/back action returning to the same order context.\
+\
+If an image has expired or been deleted under the 30-day retention policy, show an explanatory unavailable/expired state rather than a broken image icon with no explanation.\
+\
+## 6.9 Required items section\
+\
+Each required clothing or accessory piece must be represented by its own individual record.\
+\
+Display items in a clear checklist grouped at least by:\
+- Clothing.\
+- Accessories.\
+\
+For Outfit Bundles, also group or label by outfit.\
+\
+Each item should show, where applicable:\
+- Item category.\
+- Item type.\
+- Size.\
+- Relevant customer preference.\
+- Important avoidances or restrictions.\
+- Item description.\
+- Acquisition state.\
+- Notes.\
+\
+The owner must be able to:\
+- Mark an item obtained.\
+- Undo/correct the obtained state.\
+- Edit the item's details.\
+- Add or edit a private note.\
+- See when the item was marked obtained.\
+- See the order's updated acquisition totals.\
+\
+Changing item acquisition state from the Order Detail page must update the Shop tab and all order progress displays.\
+\
+## 6.10 Private notes\
+\
+Provide an owner-only notes area for information that does not fit the structured questionnaire or item fields.\
+\
+Examples:\
+- \'93Customer prefers darker colors than the photos suggest.\'94\
+- \'93Found a black lace top; check sizing.\'94\
+- \'93Need to compare two possible skirts.\'94\
+- \'93Customer asked for no low-rise jeans.\'94\
+\
+Notes must:\
+- Be private.\
+- Be associated with the order.\
+- Optionally be associated with a specific item.\
+- Preserve timestamps.\
+- Be editable or correctable without losing the ability to understand what changed, where practical.\
+\
+Do not display private notes in customer-facing pages or emails.\
+\
+## 6.11 Order activity/history\
+\
+Provide a concise chronological history of important actions, such as:\
+- Order created/paid.\
+- Part 1 submitted.\
+- Part 2 submitted.\
+- Late questionnaire response received.\
+- Item marked obtained.\
+- Item acquisition corrected/undone.\
+- Item assigned or reassigned.\
+- Fulfillment stage changed.\
+- Order marked fulfilled.\
+- Order archived.\
+- Image retention cleanup performed, if logged.\
+\
+This history helps the owner understand why an order's current state looks the way it does.\
+\
+---\
+\
+# PART V \'97 ITEM ACQUISITION AND SOURCING\
+\
+# 7. INDIVIDUAL REQUIRED ITEM RECORDS\
+\
+## 7.1 One record per required piece\
+\
+**CONFIRMED:** Required items must be tracked individually, not only as a single order-level checkbox.\
+\
+If an order requires five clothing pieces and one accessory, the system must be able to represent six separate required item records.\
+\
+The owner should be able to mark one item obtained without marking the other items obtained.\
+\
+## 7.2 Item data\
+\
+Each required item record should support:\
+\
+| Field | Purpose |\
+|---|---|\
+| Item ID | Stable unique identifier |\
+| Order ID | Links item to its customer order |\
+| Outfit ID | Optional link for Outfit Bundle items |\
+| Category | Clothing or accessory |\
+| Item type | Top, bottom, dress, shoes, earrings, necklace, etc. |\
+| Size | Required size or sizing guidance |\
+| Preference | Relevant customer preference |\
+| Avoidance | Relevant dislike/no-go |\
+| Description | Owner-facing item requirement |\
+| Acquisition status | Needed or Obtained |\
+| Obtained timestamp | When the owner marked it obtained |\
+| Private note | Item-specific sourcing note |\
+| Assignment state | Assigned or unassigned, where applicable |\
+\
+Use structured categories where useful, but allow owner-facing descriptions so the system is not limited to a fixed list of garment types.\
+\
+## 7.3 Product composition must be data-driven\
+\
+Do not hardcode one universal number of accessories for every product.\
+\
+The product composition differs by product family:\
+- Style Bundle tiers have their own defined clothing/accessory quantities in the Master Project Blueprint.\
+- Outfit Bundles contain one, two, or three cohesive outfits.\
+- Each Outfit Bundle outfit may include approximately one to three accessories, depending on what the owner curates and what makes sense for that outfit.\
+- A pair of shoes may count as one accessory item.\
+- Earrings may be represented as two pairs, potentially with a necklace as another accessory item, depending on the final curated composition.\
+\
+The system must represent the actual required pieces for the order. It must not assume that every accessory is a single physical object or that every outfit has the same accessory mix.\
+\
+Where the purchase product establishes an expected number of pieces, create the corresponding individual item records when the order is initialized or when the owner finalizes the order's sourcing checklist. The implementation should make this process reliable and avoid duplicate item creation.\
+\
+## 7.4 Creating and editing required items\
+\
+The owner must be able to:\
+- Add a required item.\
+- Edit item category/type/size/description.\
+- Remove an item that was entered incorrectly, with confirmation.\
+- Mark an item obtained.\
+- Undo an obtained state.\
+- Add a note.\
+- Associate an item with the correct outfit.\
+- See the resulting order-level progress immediately.\
+\
+If the expected item count is derived from the product configuration, do not allow casual edits to silently change the purchased product. The owner may adjust the sourcing checklist to reflect the actual curation plan, but the original purchase snapshot must remain intact.\
+\
+## 7.5 Acquired item state\
+\
+When the owner marks an item obtained:\
+- Save the state to the backend.\
+- Record the timestamp.\
+- Update the order's clothing/accessory progress.\
+- Update the relevant Shop group totals.\
+- Remove the item from outstanding needs by default.\
+- Preserve the record in the order detail page.\
+- Provide a visible indication that the update saved.\
+\
+If the action fails, do not optimistically leave the item appearing permanently obtained. Show that the save failed and allow retry.\
+\
+The owner must be able to undo an incorrect mark. Undoing must restore the item to outstanding needs and update all relevant counts.\
+\
+## 7.6 Unassigned sourced items\
+\
+The owner may find or purchase a piece before deciding which customer should receive it.\
+\
+**REQUIRED CAPABILITY:** Support a sourced item that can temporarily remain unassigned, then later be assigned to one order item.\
+\
+The system must:\
+- Record the sourced item as unassigned.\
+- Allow the owner to assign it to a specific required item/order.\
+- Prevent one physical sourced item from being assigned to multiple customer orders at once.\
+- Allow the owner to correct an assignment.\
+- Update both affected orders if an assignment is changed.\
+- Keep a clear distinction between a generic unassigned sourced item and a required item that is still needed.\
+\
+Do not treat every unassigned item in inventory as if it satisfies an order requirement.\
+\
+The precise inventory-management depth beyond this capability is not specified. Do not build a full retail inventory/stock-management system without approval.\
+\
+---\
+\
+# PART VI \'97 SHOP TAB\
+\
+# 8. SHOP TAB: PURPOSE AND EXPERIENCE\
+\
+## 8.1 Primary purpose\
+\
+**CONFIRMED:** The Shop tab is a distinct, mobile-first workflow designed to be used while the owner is physically shopping for pieces.\
+\
+It must answer:\
+- What types of pieces do I need?\
+- How many do I need?\
+- Which sizes?\
+- Which aesthetics?\
+- Which specific customer/order does each need belong to?\
+- What preferences or avoidances should I remember?\
+- Where can I open the full order and inspiration photos?\
+\
+The Shop tab should make it easy to scan needs, find a suitable item, and mark the corresponding requirement obtained.\
+\
+## 8.2 Mobile-first, not desktop-first\
+\
+Do not create a dense desktop table and merely shrink it to phone width.\
+\
+Mobile design requirements:\
+- Large tap targets.\
+- Clear grouped cards or list rows.\
+- Minimal typing.\
+- No hover-dependent controls.\
+- No horizontal scrolling for essential tasks.\
+- Readable text in varied lighting.\
+- Fast access to order details.\
+- Fast mark-obtained actions.\
+- Clear saved/pending/error feedback.\
+- Preserve the user's place in the Shop workflow when opening an order and returning, where practical.\
+\
+Desktop may use additional columns or a wider layout, but the mobile experience is the priority.\
+\
+## 8.3 Shop tab landing view\
+\
+The Shop tab should open to a live summary of outstanding sourcing needs.\
+\
+At the top, show:\
+- Total outstanding clothing items.\
+- Total outstanding accessory items.\
+- Total outstanding items.\
+- Optional count of active orders represented in the list.\
+\
+Then show grouped needs.\
+\
+Example only:\
+\
+- Y2K \'97 4 clothing pieces needed.\
+- Alternative \'97 4 clothing pieces needed.\
+- Fairy \'97 2 accessories needed.\
+\
+These are illustrative examples, not fixed values.\
+\
+Counts must be calculated from current active orders and outstanding item records.\
+\
+## 8.4 Default grouping\
+\
+The Shop tab must support grouping by:\
+1. Style/aesthetic.\
+2. Item category (clothing/accessory).\
+3. Size.\
+4. Garment/accessory type where the data supports it.\
+\
+A useful default is to present style groups first, then allow the owner to narrow each style by category, size, or type.\
+\
+The interface may use nested groups, filters, or segmented views. The important requirement is that the owner can quickly identify the quantity and nature of outstanding needs.\
+\
+Do not make the owner manually calculate totals across orders.\
+\
+## 8.5 Aggregation logic\
+\
+The Shop tab must aggregate only outstanding required items.\
+\
+For every eligible item record:\
+- Determine the order's active state.\
+- Determine whether the item is required.\
+- Determine whether it is already obtained.\
+- Read the item's style/aesthetic context.\
+- Read category.\
+- Read size.\
+- Read type, if available.\
+- Include the item in the appropriate group.\
+\
+Exclude from outstanding totals:\
+- Items already obtained.\
+- Items belonging to fulfilled/archived orders.\
+- Cancelled or unpaid orders, if those states exist in the implemented payment workflow.\
+- Duplicate item records.\
+\
+Do not exclude an order simply because its questionnaire Part 2 is incomplete. The item requirements should reflect the information currently available, and the dashboard should make missing information visible.\
+\
+## 8.6 Group summary card\
+\
+Each grouped need should show:\
+- Style/aesthetic.\
+- Item category.\
+- Size/type, depending on the current grouping level.\
+- Number of outstanding items.\
+- Number of orders represented, if useful.\
+- Clear tap/click affordance to open the group.\
+\
+Example:\
+\
+**Y2K \'b7 Medium \'b7 Tops**  \
+3 items needed \'b7 3 orders\
+\
+This is an illustrative display. Do not display a size/type grouping if the source records do not contain enough information to support it.\
+\
+## 8.7 Group drill-down\
+\
+When the owner taps a group, open a list of the individual needs represented in that group.\
+\
+Each individual need should show:\
+- Order number.\
+- Customer name.\
+- Product family and tier/outfit count.\
+- Relevant outfit number, if applicable.\
+- Style/aesthetic.\
+- Item category and type.\
+- Required size.\
+- Relevant preference.\
+- Relevant avoidances.\
+- Short free-text context, where useful.\
+- Acquisition state.\
+\
+Example:\
+\
+**Y2K \'97 Medium Tops**\
+- Order #123 \'97 Customer A \'97 1 small top.\
+- Order #124 \'97 Customer B \'97 2 medium bottoms; prefers skirts or jeans.\
+- Order #125 \'97 Customer C \'97 1 medium top or jacket.\
+\
+The actual grouping should use the true item records. Do not combine different sizes into a single count unless the owner explicitly switches to a broader view.\
+\
+## 8.8 Quick mark obtained from Shop\
+\
+The owner must be able to mark an individual item obtained directly from the Shop tab.\
+\
+This action must:\
+- Apply to the exact item record selected.\
+- Clearly identify the order and item before committing, where ambiguity is possible.\
+- Save to the shared backend.\
+- Update the group count immediately after confirmed save.\
+- Update the order's progress.\
+- Remove the item from outstanding needs by default.\
+- Provide a way to undo/correct an accidental mark.\
+\
+If multiple identical items are needed for one order, each required item must remain individually trackable. The UI may offer a quantity-aware interaction only if it still updates the correct individual records and does not obscure which pieces have been obtained.\
+\
+## 8.9 Notes from Shop\
+\
+The owner must be able to add a private note to an item while shopping.\
+\
+Example:\
+- \'93Got black shirt.\'94\
+- \'93Found two possible skirts; compare later.\'94\
+- \'93Only available in large; check customer sizing.\'94\
+- \'93Found earrings and necklace together.\'94\
+\
+A note entered from Shop must appear on the same item in the Order Detail page.\
+\
+If the owner is recording a note about a physical item before assigning it to an order, make that distinction clear. Do not accidentally attach a general inventory note to a customer order.\
+\
+## 8.10 Open the associated order from Shop\
+\
+**CONFIRMED ADDITION:** Every individual shopping need must provide a clear route to its associated order.\
+\
+When the owner taps the order number or an explicit order link:\
+- Open that order's full Order Detail page.\
+- Make its questionnaire responses accessible.\
+- Make all currently retained inspiration images accessible.\
+- Preserve the association between each image and the correct outfit.\
+- Make it easy to return to the Shop workflow.\
+\
+This is essential because the owner may want to compare an item in a store against the customer's uploaded visual references.\
+\
+Do not attempt to reproduce every uploaded image inside every Shop row. Show a concise preference preview and link to the full order.\
+\
+## 8.11 Filters and sorting\
+\
+Recommended filters:\
+- Style/aesthetic.\
+- Clothing/accessory.\
+- Size.\
+- Garment/accessory type.\
+- Product family.\
+- Due Soon / Overdue order needs.\
+- Specific order.\
+\
+Recommended sorting:\
+- Style.\
+- Size.\
+- Type.\
+- Oldest order/deadline.\
+- Most outstanding items.\
+\
+The default should be useful without requiring the owner to configure filters every time.\
+\
+## 8.12 Shop search\
+\
+A simple search can help locate:\
+- Order number.\
+- Customer name.\
+- Item type.\
+- Style/aesthetic.\
+\
+Search should narrow the current outstanding needs, not silently switch the owner to a different dashboard section.\
+\
+## 8.13 No outstanding needs\
+\
+If there are no outstanding items:\
+- Show a clear \'93No outstanding sourcing needs\'94 state.\
+- Provide a route to Ready to Ship orders.\
+- Do not display stale counts from a previous session.\
+\
+## 8.14 Connection and save states\
+\
+Because the owner may use Shop in physical stores with unreliable connectivity:\
+- Indicate when a change is saving.\
+- Indicate when it has saved.\
+- Indicate when it failed.\
+- Avoid silently losing notes or acquisition updates.\
+- If offline editing is not safely supported in the initial implementation, clearly show that the action could not be saved and allow retry when connection returns.\
+\
+Do not claim that an item was obtained until the backend confirms the update.\
+\
+---\
+\
+# PART VII \'97 FULFILLMENT AND DEADLINES\
+\
+# 9. FULFILLMENT STATUS MODEL\
+\
+## 9.1 Fulfillment stages\
+\
+Use the stages defined in the Master Project Blueprint:\
+\
+1. Awaiting Questionnaire.\
+2. Ready to Shop.\
+3. Shopping / Sourcing.\
+4. Ready to Ship.\
+5. Fulfilled.\
+6. Archived.\
+\
+The exact transition between Ready to Shop and Shopping / Sourcing may be driven by the owner beginning work or by the presence of sourcing activity. Do not create a confusing automatic transition without making the behavior explicit.\
+\
+## 9.2 Questionnaire-related readiness\
+\
+An order may be Awaiting Questionnaire when essential Part 1 information is missing.\
+\
+When sufficient required questionnaire information is submitted, the order can become Ready to Shop.\
+\
+Part 2 is optional. Do not block sourcing or fulfillment solely because Part 2 has not been completed, unless the owner has deliberately chosen to wait for additional information. If the owner waits, that should be an owner-controlled operational decision, not an automatic hidden rule.\
+\
+## 9.3 Item acquisition progress\
+\
+Show separate counts:\
+- Clothing obtained / clothing required.\
+- Accessories obtained / accessories required.\
+\
+Example:\
+- `0/5 clothing`\
+- `1/1 accessory`\
+\
+The order's overall sourcing progress must be calculated from individual required item records.\
+\
+For Outfit Bundles, it should also be possible to see progress per outfit, because one outfit may be fully sourced while another is not.\
+\
+## 9.4 Ready to Ship\
+\
+When all required items for the order are obtained:\
+- The order becomes eligible for Ready to Ship.\
+- Display Ready to Ship clearly.\
+- Show that sourcing is complete.\
+- Do not mark it fulfilled automatically.\
+- Do not assume it has been packed, labeled, or handed to a carrier.\
+\
+If required items are later changed or an obtained state is undone, recalculate the status appropriately and preserve an activity record.\
+\
+## 9.5 Due Soon\
+\
+Five days before the 21-calendar-day fulfillment deadline, show Due Soon.\
+\
+This is a deadline indicator, not a fulfillment stage.\
+\
+## 9.6 Overdue\
+\
+After the due date has passed and the order has not been manually marked fulfilled:\
+- Display Overdue.\
+- Keep the warning visible until manual fulfillment.\
+- Show how overdue the order is.\
+- Do not automatically fulfill or archive the order.\
+\
+## 9.7 Manual fulfillment\
+\
+The owner manually marks an order Fulfilled when it has been shipped.\
+\
+On confirmation:\
+- Record `fulfilled_at`.\
+- Record the owner action in the activity history.\
+- Move the order to the fulfilled archive.\
+- Begin the 30-day uploaded-image retention period.\
+- Preserve the order record and historical details.\
+- Do not permanently delete the order.\
+\
+The dashboard should not equate \'93Ready to Ship\'94 with \'93Fulfilled.\'94\
+\
+## 9.8 Fulfillment confirmation\
+\
+Before marking fulfilled, show a confirmation that makes clear:\
+- The order will move to the fulfilled archive.\
+- The 30-day image-retention period will begin.\
+- The action does not delete the order.\
+\
+Do not require tracking information unless the active shipping workflow has been configured to capture it. Tracking entry is an open implementation detail, not a confirmed requirement in this specification.\
+\
+---\
+\
+# PART VIII \'97 FULFILLED ARCHIVE\
+\
+# 10. ARCHIVE\
+\
+## 10.1 Purpose\
+\
+The Archive contains orders the owner has manually marked fulfilled.\
+\
+It is a historical record, not a deletion queue.\
+\
+## 10.2 Archive list\
+\
+Show:\
+- Order number.\
+- Customer name.\
+- Product family.\
+- Style/aesthetic.\
+- Order date.\
+- Fulfilled date.\
+- Fulfillment duration, if useful.\
+- Item acquisition summary.\
+\
+Allow search by order number, customer name, or email.\
+\
+## 10.3 Archived order detail\
+\
+The owner should still be able to open an archived order and review:\
+- Purchase details.\
+- Questionnaire responses.\
+- Item records.\
+- Notes.\
+- Fulfillment history.\
+- Uploaded images while they remain within the retention period.\
+\
+If uploaded images have expired and been deleted, preserve the rest of the order history and show an explanatory notice.\
+\
+## 10.4 Manual deletion\
+\
+**CONFIRMED:** The owner wants fulfilled orders to remain in the archive until manually deleted.\
+\
+Deletion must:\
+- Be an explicit owner action.\
+- Require a confirmation step.\
+- Clearly identify the order being deleted.\
+- Explain that deletion is permanent or otherwise describe the exact deletion behavior.\
+- Avoid accidental deletion from a swipe gesture or an ordinary row click.\
+- Be logged where practical.\
+\
+The system must distinguish:\
+- Marking an order fulfilled.\
+- Moving an order into the archive.\
+- Permanently deleting an archived order.\
+\
+Do not automatically delete an archived order after a fixed number of days.\
+\
+## 10.5 Deletion and retained images\
+\
+The system must define what happens to the associated Drive files when an archived order is manually deleted. The recommended behavior is to delete the associated private image files as part of the deletion workflow, subject to a safe confirmation and successful cleanup process.\
+\
+If image deletion fails, do not silently report complete deletion. Record the failure and provide a retry/cleanup path.\
+\
+This is a technical behavior that must be implemented consistently with the privacy and retention policy in the Master Project Blueprint.\
+\
+---\
+\
+# PART IX \'97 CUSTOMER IMAGES, PRIVACY, AND ACCESS\
+\
+# 11. PRIVATE INSPIRATION IMAGE HANDLING\
+\
+## 11.1 Storage model\
+\
+The current architecture direction is:\
+- D1 stores image metadata and relationships.\
+- Google Apps Script handles the approved upload integration.\
+- Google Drive stores the image files in a private folder.\
+- The Admin Dashboard obtains authorized image access through a server-side workflow.\
+\
+Do not use Cloudflare R2.\
+\
+Do not expose:\
+- Public Drive folder links.\
+- Permanent public file URLs.\
+- Apps Script secrets.\
+- Google credentials.\
+- Unrestricted Drive API access.\
+\
+## 11.2 Order association\
+\
+Every uploaded image record must identify:\
+- Order.\
+- Questionnaire stage.\
+- Outfit, if applicable.\
+- Original filename.\
+- MIME type.\
+- File size.\
+- Upload timestamp.\
+- Retention/deletion timestamp.\
+- Upload status.\
+\
+The dashboard must not infer an outfit association from filename alone. The association must be stored as structured metadata at upload time.\
+\
+## 11.3 Retention\
+\
+**CONFIRMED:** Uploaded images are retained for 30 days after the order is marked fulfilled.\
+\
+The retention clock begins at the manual fulfillment timestamp, not the purchase date.\
+\
+The dashboard should:\
+- Display images during the retention period.\
+- Preserve order and questionnaire metadata after image deletion.\
+- Remove expired files from private storage through the cleanup process.\
+- Update the image metadata to show that the image is expired/deleted.\
+- Avoid broken links and silent failures.\
+\
+The owner should not need to manually delete every image.\
+\
+## 11.4 Access control\
+\
+Only the authenticated owner should be able to view customer uploads.\
+\
+The backend must verify authorization for every image retrieval. Hiding an image URL in the UI is not sufficient security.\
+\
+Do not include customer uploads in:\
+- Public pages.\
+- Public asset manifests.\
+- Search engine-indexable content.\
+- Public analytics payloads.\
+- Unprotected API responses.\
+\
+## 11.5 Image loading and errors\
+\
+The dashboard should handle:\
+- Loading state.\
+- Failed image retrieval.\
+- Unsupported file type.\
+- Expired image.\
+- Deleted image.\
+- Missing metadata.\
+- Upload still processing.\
+\
+The owner should be able to tell whether an image is unavailable because it expired, failed to upload, or could not be retrieved.\
+\
+---\
+\
+# PART X \'97 DATA AND STATE CONSISTENCY\
+\
+# 12. SHARED DATA MODEL\
+\
+## 12.1 Source of truth\
+\
+The shared backend/database is the source of truth for:\
+- Orders.\
+- Payment state.\
+- Product snapshots.\
+- Questionnaire responses.\
+- Inspiration image metadata.\
+- Pinterest links.\
+- Required item records.\
+- Acquisition state.\
+- Private notes.\
+- Fulfillment state.\
+- Archive state.\
+- Activity history.\
+\
+The dashboard must not maintain a separate local-only copy as its authoritative data.\
+\
+## 12.2 Core relationships\
+\
+The implementation should preserve these relationships:\
+\
+- One order can have one or more questionnaire response records.\
+- One order can have multiple inspiration image records.\
+- One order can have multiple Pinterest links.\
+- One order can have multiple required item records.\
+- An Outfit Bundle order can have multiple outfit records.\
+- An Outfit Bundle image, item, or link may be associated with a specific outfit.\
+- A required item can have private notes.\
+- A sourced physical item may be unassigned or assigned to one required item, but not multiple required items simultaneously.\
+- One order can have multiple activity events.\
+\
+## 12.3 Data consistency requirements\
+\
+Any update made in one part of the dashboard must be reflected in all relevant views.\
+\
+Examples:\
+- Marking an item obtained in Order Detail updates Shop totals.\
+- Marking an item obtained in Shop updates Order Detail.\
+- Changing an item's size updates its Shop grouping.\
+- Reassigning a sourced item updates both affected orders.\
+- Marking an order fulfilled removes its outstanding needs from the active Shop view and places it in Archive.\
+- Deleting an archived order removes it from active dashboard views and follows the defined data/image deletion process.\
+\
+Do not calculate important totals independently in multiple frontend components if they can disagree. Use consistent shared calculation logic or authoritative backend results.\
+\
+## 12.4 Duplicate prevention\
+\
+Prevent:\
+- Duplicate required item creation from repeated initialization.\
+- Duplicate order creation from repeated payment webhooks.\
+- One sourced physical item being assigned to multiple required items.\
+- Repeated acquisition actions creating inconsistent timestamps.\
+- Duplicate archive records.\
+- Repeated image metadata records for the same upload event where an idempotency key is available.\
+\
+## 12.5 Auditability\
+\
+Important owner actions should be recorded, including:\
+- Item created/edited/deleted.\
+- Item marked obtained.\
+- Obtained state undone.\
+- Item assigned/reassigned.\
+- Note created/edited.\
+- Fulfillment stage changed.\
+- Order marked fulfilled.\
+- Order manually deleted.\
+- Image cleanup completed or failed.\
+\
+Do not log sensitive secrets or image contents in activity records.\
+\
+---\
+\
+# PART XI \'97 SECURITY AND RELIABILITY\
+\
+# 13. ADMIN SECURITY\
+\
+## 13.1 Authentication\
+\
+The dashboard must be protected by private owner authentication.\
+\
+The owner must not be able to access protected data merely by knowing a route such as `/admin/orders/123`.\
+\
+The exact authentication implementation should fit the project's existing architecture. Do not invent a public admin registration flow.\
+\
+## 13.2 Authorization\
+\
+Every protected backend endpoint must verify the authenticated owner session.\
+\
+Authorization must apply to:\
+- Order lists.\
+- Order detail.\
+- Customer/shipping data.\
+- Questionnaire responses.\
+- Inspiration image metadata.\
+- Image retrieval.\
+- Pinterest links, where access is private.\
+- Required item updates.\
+- Notes.\
+- Fulfillment actions.\
+- Archive deletion.\
+\
+Frontend route guards are useful for navigation but do not replace backend authorization.\
+\
+## 13.3 Session handling\
+\
+Use secure session handling appropriate to the chosen platform:\
+- Secure cookies where supported.\
+- HttpOnly where appropriate.\
+- SameSite protections.\
+- HTTPS.\
+- Session expiration.\
+- Logout invalidation.\
+\
+Do not store long-lived admin secrets in frontend JavaScript or local storage.\
+\
+## 13.4 Input validation\
+\
+Validate all owner-submitted data server-side:\
+- Item fields.\
+- Notes.\
+- IDs and relationships.\
+- Fulfillment actions.\
+- Deletion requests.\
+- Search/filter parameters.\
+\
+Do not trust IDs or item/order associations supplied by the browser.\
+\
+## 13.5 Error handling\
+\
+The dashboard must not fail silently.\
+\
+For failed updates:\
+- Preserve the user's entered note or edit where possible.\
+- Show a clear error.\
+- Do not display a false saved/obtained/fulfilled state.\
+- Provide a retry path.\
+- Avoid duplicate records when the user retries.\
+\
+Do not expose raw stack traces, credentials, or internal secrets in user-facing error messages.\
+\
+---\
+\
+# PART XII \'97 RESPONSIVE AND ACCESSIBLE INTERACTION\
+\
+# 14. RESPONSIVE BEHAVIOR\
+\
+## 14.1 Mobile priorities\
+\
+Mobile is the primary environment for Shop mode.\
+\
+On mobile:\
+- Use stacked cards/list items.\
+- Keep the most important information near the top.\
+- Make status and item progress readable.\
+- Use sufficiently large tap targets.\
+- Keep order links distinct from item-acquisition controls.\
+- Avoid tiny icon-only actions without labels or accessible names.\
+- Avoid horizontal tables.\
+- Keep the Shop filters usable without taking over the screen.\
+- Make image viewing and return navigation straightforward.\
+\
+## 14.2 Desktop behavior\
+\
+On desktop:\
+- Use available width for useful side-by-side information.\
+- A sidebar navigation is acceptable.\
+- Order detail sections may use two columns where it improves scanning.\
+- Do not create a desktop-only workflow that is missing on mobile.\
+\
+## 14.3 Accessibility\
+\
+At minimum:\
+- Keyboard-accessible navigation and controls.\
+- Visible focus states.\
+- Semantic headings and labels.\
+- Form controls with accessible names.\
+- Adequate color contrast.\
+- Statuses not communicated by color alone.\
+- Images with useful accessible labels.\
+- Reduced-motion support.\
+- Confirmation for destructive actions.\
+- Clear error messages associated with the relevant control.\
+\
+---\
+\
+# PART XIII \'97 IMPLEMENTATION REQUIREMENTS\
+\
+# 15. TECHNICAL IMPLEMENTATION GUIDANCE\
+\
+## 15.1 Use the existing project stack\
+\
+Follow the Master Project Blueprint's established direction:\
+- Cloudflare Pages for frontend hosting.\
+- Cloudflare Workers for backend/API operations.\
+- Cloudflare D1 for relational order and dashboard data.\
+- Stripe for payment processing.\
+- Google Apps Script for approved transactional email and private image-upload integration.\
+- Google Drive for private inspiration-image storage.\
+\
+**Do not introduce Cloudflare R2.**\
+\
+Do not create a separate dashboard database or duplicate order system.\
+\
+## 15.2 Keep the admin module organized\
+\
+Recommended conceptual separation:\
+\
+- Admin authentication/session.\
+- Dashboard overview.\
+- Order list/search/filter.\
+- Order detail.\
+- Questionnaire presentation.\
+- Inspiration image viewer.\
+- Required item management.\
+- Acquisition tracking.\
+- Shop aggregation and drill-down.\
+- Fulfillment/deadline logic.\
+- Archive and deletion.\
+- Activity history.\
+\
+This is a logical separation. It does not require a large microservice architecture.\
+\
+## 15.3 Server-side operations\
+\
+The backend should provide authorized operations for:\
+- Listing orders and counts.\
+- Retrieving a single order with related information.\
+- Retrieving questionnaire responses.\
+- Retrieving authorized image access.\
+- Listing required items.\
+- Creating/editing/removing required items.\
+- Marking items obtained/undoing acquisition.\
+- Adding/editing notes.\
+- Aggregating outstanding Shop needs.\
+- Retrieving group drill-down results.\
+- Assigning/reassigning sourced items.\
+- Updating fulfillment stage.\
+- Marking orders fulfilled.\
+- Listing archived orders.\
+- Permanently deleting archived orders.\
+\
+The precise API shape may follow the existing codebase, but the behavior must be covered.\
+\
+## 15.4 Aggregation location\
+\
+The Shop aggregation may be performed server-side or through a shared, well-tested calculation module. The implementation must avoid inconsistent calculations between:\
+- Overview.\
+- Orders list.\
+- Order Detail.\
+- Shop.\
+- Archive.\
+\
+If data volume is small, do not overengineer the aggregation with unnecessary infrastructure. Correctness and maintainability matter more than premature optimization.\
+\
+## 15.5 Avoid fragile state\
+\
+Do not make the dashboard depend on:\
+- Hardcoded example orders.\
+- Hardcoded style totals.\
+- Manually maintained counts.\
+- Browser-only item state.\
+- A local JSON file as the live order database.\
+- Static image URLs for private uploads.\
+\
+## 15.6 Time and deadlines\
+\
+Use one consistent timezone strategy:\
+- Store authoritative timestamps in UTC.\
+- Calculate the due timestamp from successful order placement.\
+- Display dates/times in the owner's configured local timezone.\
+- Ensure Due Soon and Overdue transitions use the same rule everywhere.\
+\
+Do not calculate deadlines from the browser's current timezone in a way that can differ between devices.\
+\
+---\
+\
+# PART XIV \'97 ACCEPTANCE TESTS\
+\
+# 16. REQUIRED FUNCTIONAL TESTS\
+\
+The dashboard is not complete merely because screens render. Each test below must pass against real persisted data.\
+\
+## 16.1 Authentication and privacy\
+\
+- Unauthenticated users cannot access admin routes.\
+- Unauthenticated users cannot retrieve admin API data.\
+- Authenticated owner can access the dashboard.\
+- Logout prevents subsequent access to protected pages/data.\
+- Customer data is not exposed through public endpoints.\
+- Inspiration images cannot be accessed through public Drive links.\
+- Image retrieval verifies owner authorization server-side.\
+\
+## 16.2 Overview\
+\
+- Active order count is accurate.\
+- Fulfillment-stage counts are accurate.\
+- Due Soon count is accurate.\
+- Overdue count is accurate.\
+- Clicking a metric opens the correct filtered order list.\
+- Empty state appears when no orders exist.\
+- Overview updates after relevant order changes.\
+\
+## 16.3 Orders list\
+\
+- Owner can see active orders.\
+- Owner can search by order number.\
+- Owner can search by customer name.\
+- Owner can search by email.\
+- Owner can filter by fulfillment stage.\
+- Owner can filter Due Soon and Overdue.\
+- Owner can open an order from the list.\
+- Order details displayed in the list match the saved order record.\
+\
+## 16.4 Order Detail\
+\
+- Owner can see customer name and email.\
+- Owner can see shipping information.\
+- Owner can see the product and purchase snapshot.\
+- Owner can see Part 1 questionnaire responses.\
+- Owner can see Part 2 responses when submitted.\
+- Owner can distinguish incomplete/optional Part 2 from submitted Part 2.\
+- Owner can see Pinterest links.\
+- Owner can view uploaded images.\
+- Owner can distinguish images belonging to different Outfit Bundle outfits.\
+- Owner can open an image at a larger size.\
+- Owner can see individual required item records.\
+- Owner can mark one item obtained.\
+- Owner can undo an obtained state.\
+- Owner can add/edit item notes.\
+- Owner can see acquisition totals update.\
+- Owner can see order activity/history.\
+\
+## 16.5 Shop aggregation\
+\
+- Shop totals are calculated from live active order data.\
+- Shop excludes already obtained items.\
+- Shop excludes fulfilled/archived orders.\
+- Shop groups by style/aesthetic.\
+- Shop groups by clothing/accessory.\
+- Shop can narrow by size.\
+- Shop can narrow by item type where supported by data.\
+- Group totals match the individual item records.\
+- A group opens the correct drill-down list.\
+- Each drill-down item identifies the correct order.\
+- Customer preferences and avoidances are shown where relevant.\
+- The owner can open the associated order from a Shop need.\
+- The order opens with its questionnaire and images accessible.\
+- Returning to Shop does not unnecessarily lose the owner's place, where practical.\
+\
+## 16.6 Acquisition updates\
+\
+- Owner can mark an item obtained from Order Detail.\
+- Owner can mark an item obtained from Shop.\
+- Both actions update the same underlying item record.\
+- Both views show the same state after refresh.\
+- Shop outstanding totals decrease correctly.\
+- Order acquisition counts increase correctly.\
+- Undo restores the item to outstanding needs.\
+- Failed updates do not falsely display a saved state.\
+- Retry does not create duplicate records.\
+\
+## 16.7 Assignment\
+\
+- Owner can record a sourced item as unassigned.\
+- Owner can assign it to one required order item.\
+- The assigned item cannot simultaneously satisfy a second order item.\
+- Owner can correct/reassign it.\
+- Both affected orders update correctly.\
+- Activity history reflects the assignment change.\
+\
+## 16.8 Fulfillment\
+\
+- Due date is 21 calendar days after successful order placement.\
+- Due Soon appears five days before the due date.\
+- Overdue appears after the due date if the order is not fulfilled.\
+- Overdue remains visible until manual fulfillment.\
+- Acquired counts are shown separately for clothing and accessories.\
+- All required items obtained makes the order Ready to Ship.\
+- Ready to Ship does not automatically mean Fulfilled.\
+- Owner can manually mark an order fulfilled.\
+- Fulfilled timestamp is recorded.\
+- Fulfilled order moves to Archive.\
+- Archive does not delete the order.\
+\
+## 16.9 Image retention and archive\
+\
+- Image remains available during the 30-day post-fulfillment retention period.\
+- Image cleanup is associated with the correct fulfilled timestamp.\
+- Expired images show a clear expired state.\
+- Order/questionnaire/item history remains after image deletion.\
+- Owner can manually delete an archived order.\
+- Deletion requires confirmation.\
+- Deletion does not occur from an accidental row click.\
+- Associated image cleanup is handled and failures are visible.\
+\
+## 16.10 Mobile Shop\
+\
+Test on an actual phone-sized viewport:\
+- Shop navigation is easy to reach.\
+- No essential horizontal scrolling is required.\
+- Controls are large enough to tap.\
+- Grouping and drill-down are readable.\
+- Item can be marked obtained without precision tapping.\
+- Notes can be entered comfortably.\
+- Order detail can be opened from a need.\
+- Inspiration images can be opened from the order.\
+- Save/error state is visible.\
+- The interface remains usable with a slow or interrupted connection.\
+\
+---\
+\
+# PART XV \'97 BUILD ORDER\
+\
+# 17. RECOMMENDED IMPLEMENTATION SEQUENCE\
+\
+Build in functional layers. Do not build the visual dashboard first using fake data and then attempt to retrofit the real data model.\
+\
+## Phase 1 \'97 Data and authorization foundation\
+\
+1. Inspect the existing codebase and current database schema.\
+2. Confirm order, questionnaire, image, and product data relationships.\
+3. Add/confirm required item records.\
+4. Add/confirm outfit-level associations for Outfit Bundles.\
+5. Add/confirm private notes.\
+6. Add/confirm acquisition state and timestamps.\
+7. Add/confirm activity/audit records.\
+8. Verify private admin authentication and server-side authorization.\
+\
+**Completion condition:** The backend can securely retrieve a real order and its related data.\
+\
+## Phase 2 \'97 Order Detail\
+\
+1. Build order header/status.\
+2. Display customer and shipping details.\
+3. Display purchase snapshot.\
+4. Display questionnaire Part 1 and Part 2.\
+5. Display Pinterest links.\
+6. Build authorized inspiration image viewing.\
+7. Display individual required items.\
+8. Add item acquisition controls.\
+9. Add item/order notes.\
+10. Display activity history.\
+\
+**Completion condition:** The owner can manage one real order from its detail page.\
+\
+## Phase 3 \'97 Order list and Overview\
+\
+1. Build active order list.\
+2. Add search.\
+3. Add filters and sorting.\
+4. Build dashboard counts.\
+5. Build priority orders.\
+6. Connect metric shortcuts to filtered order lists.\
+\
+**Completion condition:** The owner can locate and understand the state of all active orders.\
+\
+## Phase 4 \'97 Shop aggregation\
+\
+1. Implement shared outstanding-item aggregation.\
+2. Group by style/aesthetic.\
+3. Add category grouping.\
+4. Add size and type narrowing.\
+5. Build group drill-down.\
+6. Show customer/order-specific item needs.\
+7. Add direct links to Order Detail.\
+8. Add quick mark-obtained.\
+9. Add item notes.\
+10. Ensure updates synchronize with Order Detail.\
+\
+**Completion condition:** The owner can use Shop to identify and track real outstanding needs across multiple orders.\
+\
+## Phase 5 \'97 Fulfillment and Archive\
+\
+1. Implement 21-day deadline calculation.\
+2. Implement Due Soon indicator.\
+3. Implement persistent Overdue indicator.\
+4. Implement Ready to Ship calculation.\
+5. Add manual fulfillment action.\
+6. Move fulfilled orders to Archive.\
+7. Add archive search.\
+8. Add manual deletion safeguards.\
+9. Connect 30-day image retention cleanup.\
+\
+**Completion condition:** The full order lifecycle works from paid order through fulfillment and archive.\
+\
+## Phase 6 \'97 Mobile refinement and testing\
+\
+1. Test Shop on phone-sized screens.\
+2. Improve tap targets and text hierarchy.\
+3. Test image viewing on mobile.\
+4. Test interrupted connection behavior.\
+5. Test all acquisition update paths.\
+6. Test security and authorization.\
+7. Test edge cases and duplicate prevention.\
+8. Fix functional problems before decorative polish.\
+\
+**Completion condition:** The owner can reliably use the dashboard on desktop and Shop on a phone with real data.\
+\
+---\
+\
+# PART XVI \'97 EDGE CASES THAT MUST NOT BE IGNORED\
+\
+# 18. OPERATIONAL EDGE CASES\
+\
+## 18.1 Questionnaire incomplete\
+\
+An order may have been paid but have incomplete questionnaire information.\
+\
+The dashboard must show:\
+- Which stage is incomplete.\
+- Which information has been submitted.\
+- Whether Part 2 is optional and unfinished.\
+- Whether the owner can begin sourcing based on the available answers.\
+\
+Do not treat an optional Part 2 as a failed questionnaire.\
+\
+## 18.2 Late questionnaire response\
+\
+A late response may arrive after some items have already been obtained.\
+\
+Show a clear late-submission flag and timestamp. The owner must be able to see the late information and decide whether it can still be applied.\
+\
+Do not automatically undo acquired items or restart the fulfillment deadline.\
+\
+## 18.3 Customer changes preferences\
+\
+If a customer submits updated information through the approved questionnaire recovery flow, preserve the new response and make the change visible to the owner. Do not silently overwrite history in a way that makes it impossible to tell what changed.\
+\
+The exact customer editing rules are defined in the Master Project Blueprint.\
+\
+## 18.4 Item obtained, then unavailable\
+\
+If an item was marked obtained but is later found to be unsuitable or unavailable:\
+- Owner can undo the obtained state.\
+- Item returns to outstanding Shop needs.\
+- Acquisition progress recalculates.\
+- Activity history records the correction.\
+\
+## 18.5 Outfit-specific sourcing\
+\
+For Outfit Bundles:\
+- Each outfit has its own style/inspiration context.\
+- Items should be associated with the correct outfit when applicable.\
+- Shop aggregation must not lose the outfit association.\
+- Opening the order should make the correct outfit's images and preferences easy to find.\
+\
+The owner may still want to group items across outfits by size/type for efficient shopping. The drill-down must retain the original outfit and customer association.\
+\
+## 18.6 Missing size or flexible size\
+\
+If a customer has not supplied a precise size or has indicated flexibility, do not invent a size.\
+\
+Display the actual sizing response or \'93not specified\'94 and allow the owner to use the relevant preference context.\
+\
+## 18.7 Accessory ambiguity\
+\
+Do not reduce all accessories to one generic accessory checkbox. Individual accessories must be trackable as individual required item records. The owner-facing type should distinguish shoes, earrings, necklaces, belts, bags, and other accessory types when known.\
+\
+## 18.8 Multiple similar items in one order\
+\
+If two similar pieces are required for the same order, they must still be separate item records. Obtaining one must not mark both obtained unless the owner explicitly confirms that the same physical item satisfies both requirements, which should not be assumed.\
+\
+## 18.9 Duplicate webhook/order initialization\
+\
+Repeated payment events must not create duplicate orders or duplicate required-item sets.\
+\
+## 18.10 Image retention after fulfillment\
+\
+The order itself remains in the archive after its images expire. Do not delete the entire order when the 30-day image retention period ends.\
+\
+## 18.11 Manual archive deletion\
+\
+Deleting an archived order must not be confused with removing it from the active list. Require a deliberate confirmation and handle related records/files according to the defined deletion behavior.\
+\
+---\
+\
+# PART XVII \'97 OWNER EXPERIENCE AND DESIGN PRIORITIES\
+\
+# 19. WHAT THIS DASHBOARD SHOULD FEEL LIKE\
+\
+The dashboard is a practical tool for running a small, hands-on curation business. It should make the work feel organized without turning the process into rigid inventory software.\
+\
+The owner should be able to:\
+\
+- Open the dashboard and immediately see what needs attention.\
+- Open an order and understand the customer, product, and deadline.\
+- Read the questionnaire without hunting through separate screens.\
+- View the exact images the customer uploaded.\
+- Understand which outfit an image belongs to.\
+- See the individual pieces still needed.\
+- Mark one item obtained.\
+- Add a quick note while shopping.\
+- Open the order from Shop to compare inspiration.\
+- Return to Shop and continue sourcing.\
+- See the order become Ready to Ship when all required pieces are obtained.\
+- Manually mark it fulfilled after shipping.\
+- Find it later in the archive.\
+\
+The system should reduce mental bookkeeping. It should not force the owner to remember which customer wanted which size, which order still needs a jacket, or whether an item was already marked obtained.\
+\
+## 19.1 Avoid overbuilding\
+\
+Do not turn the initial dashboard into:\
+- A full warehouse management platform.\
+- A complex accounting suite.\
+- A multi-employee enterprise system.\
+- A customer relationship management platform.\
+- A separate inventory storefront.\
+- A large analytics dashboard with metrics that do not support daily work.\
+\
+Build the smallest reliable system that fulfills the workflows in this specification.\
+\
+## 19.2 Keep owner control\
+\
+The system should calculate, organize, and surface information. It should not make irreversible curation or fulfillment decisions on the owner's behalf.\
+\
+In particular:\
+- It may identify that all items are obtained, but the owner marks the order fulfilled.\
+- It may group shopping needs, but the owner chooses what to purchase.\
+- It may show late questionnaire changes, but the owner decides whether they can still be applied.\
+- It may suggest an order's likely status from its data, but it must not silently alter historical purchase details.\
+\
+---\
+\
+# PART XVIII \'97 OPEN IMPLEMENTATION QUESTIONS\
+\
+# 20. ITEMS TO CONFIRM BEFORE FINAL POLISH\
+\
+The core dashboard requirements above are established. The following details are implementation choices or business rules that should be confirmed if the existing codebase does not already settle them.\
+\
+1. **Owner authentication:** Is the existing project already using a particular admin login/session method? Inspect the codebase before choosing a replacement. Do not create a new authentication system unnecessarily.\
+2. **Sourced-item inventory:** The required capability is to record an item as unassigned and later assign it. Confirm whether the owner wants a simple unassigned-items list only, or whether they eventually want purchase cost, store/source, condition, and inventory photos. Do not build those extra fields without approval.\
+3. **Shipping/tracking:** Confirm whether the owner wants to enter a carrier and tracking number when marking an order fulfilled, or whether manual fulfillment date alone is sufficient for the initial version- owner confirms do want tracking and that tracking to email to the cusotmer_\
+4. **Archive deletion:** Confirm whether deleting an archived order should also permanently delete all associated questionnaire, note, and activity records, or whether a limited audit record should remain. The implementation must not make this assumption silently. Yes\
+5. **Order-level item checklist initialization:** Confirm whether required item rows should be created automatically as soon as payment is confirmed, or whether the owner should first review the questionnaire and generate/edit the checklist. The system should avoid duplicate generation either way. Generate automatically and allow me to edit\
+\
+These questions do not block the architecture. If the current project already contains an approved implementation choice, retain it and document it rather than asking the owner to decide again.\
+\
+---\
+\
+# PART XIX \'97 IMPLEMENTATION INSTRUCTIONS\
+\
+# 21. BUILDING RULES FOR THE CODING AGENT\
+\
+When implementing this specification:\
+\
+1. Read the Master Project Blueprint and this Admin Dashboard Specification in full.\
+2. Inspect the actual project structure, database schema, API routes, authentication, and current UI before changing code.\
+3. Identify existing working functionality and preserve it unless a change is required by the approved specification.\
+4. Do not assume that a feature exists because it appears in a document; verify the current code.\
+5. Do not replace real backend behavior with mock data.\
+6. Do not build the dashboard as a disconnected prototype.\
+7. Do not create duplicate order, questionnaire, or item records.\
+8. Do not introduce Cloudflare R2.\
+9. Do not expose customer uploads or private order data publicly.\
+10. Do not make Part 2 mandatory.\
+11. Do not automatically mark orders fulfilled.\
+12. Do not automatically delete archived orders.\
+13. Do not make the Shop tab a shrunken desktop table.\
+14. Do not omit the direct Shop-to-Order Detail link.\
+15. Do not omit uploaded inspiration images from Order Detail.\
+16. Do not lose Outfit Bundle outfit associations.\
+17. Do not use hardcoded aggregate counts.\
+18. Do not claim an action succeeded before the backend confirms it.\
+19. Do not add Phase 2 doll or public quiz features.\
+20. Do not add unrelated features or infrastructure without explaining why and obtaining approval where the change affects cost, privacy, or business behavior.\
+\
+## 21.1 Work in testable increments\
+\
+Implement one functional layer at a time. After each layer:\
+- Run the application.\
+- Test the real workflow.\
+- Check browser/server errors.\
+- Verify database writes.\
+- Verify that related screens update consistently.\
+- Report what is complete and what remains.\
+\
+Do not mark a phase complete because the page exists. It is complete only when the underlying behavior works.\
+\
+## 21.2 Preserve data\
+\
+Before migrations or destructive changes:\
+- Inspect the existing schema.\
+- Identify current production/local data.\
+- Back up or preserve data where appropriate.\
+- Use additive migrations when possible.\
+- Avoid dropping tables or resetting the database as a shortcut.\
+- Explain any unavoidable destructive migration before running it.\
+\
+## 21.3 Final handoff\
+\
+When the dashboard is complete, provide:\
+- A list of implemented features.\
+- A list of features not implemented and why.\
+- Any remaining configuration steps.\
+- Any known technical limitations.\
+- The routes for Overview, Orders, Order Detail, Shop, and Archive.\
+- A test summary covering desktop and mobile.\
+- Confirmation that no R2 dependency was introduced.\
+- Confirmation that customer images remain private and are accessible only through authorized admin access.\
+\
+---\
+\
+# 22. DEFINITION OF DONE\
+\
+The Admin Dashboard is ready for operational use when all of the following are true:\
+\
+- The owner can securely log in.\
+- The owner can see all active orders and their current status.\
+- The owner can search and filter orders.\
+- The owner can open a complete order detail page.\
+- The owner can see customer and shipping information.\
+- The owner can read both questionnaire stages.\
+- The owner can view customer-uploaded inspiration images and Pinterest links.\
+- Outfit Bundle images are correctly associated with their individual outfits.\
+- Required clothing and accessories are tracked as individual records.\
+- The owner can mark each item obtained separately.\
+- Item acquisition updates are consistent between Order Detail and Shop.\
+- The Shop tab aggregates outstanding needs across active orders.\
+- The Shop tab groups needs by aesthetic, category, and size, with type-level grouping where data supports it.\
+- The owner can drill into a group and identify each customer/order need.\
+- The owner can open the associated order and view its inspiration images from Shop.\
+- The owner can add notes while shopping.\
+- The order displays clothing and accessory acquisition counts.\
+- An order becomes Ready to Ship when all required pieces are obtained.\
+- The 21-day deadline, Due Soon, and Overdue indicators work correctly.\
+- Overdue remains visible until manual fulfillment.\
+- The owner manually marks orders fulfilled.\
+- Fulfilled orders enter the archive and remain there until manually deleted.\
+- Uploaded images are retained for 30 days after fulfillment, then cleaned up without deleting the order history.\
+- The dashboard is genuinely usable on a phone, especially the Shop tab.\
+- Important actions have clear saved/error feedback.\
+- The dashboard uses the existing shared backend and database.\
+- No Cloudflare R2 dependency is introduced.\
+- No Phase 2 quiz or doll/game features are prematurely built.\
+\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\tx8727\pardirnatural\partightenfactor0
+\cf0 **The central success criterion:** The owner can move from an overview of all orders, to a specific sourcing need, to the exact customer's order and inspiration images, and back to the shopping workflow\'97while every acquisition and fulfillment update remains accurate across the entire dashboard.}

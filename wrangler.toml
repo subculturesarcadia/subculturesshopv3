@@ -1,0 +1,35 @@
+name = "subculturesshopv3"
+main = "worker/index.ts"
+compatibility_date = "2025-01-01"
+
+# Serves the built Vite React storefront from ./dist and routes /api/* to worker/index.ts
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+# Non-secret runtime variables (override APP_URL with your custom domain when deployed)
+[vars]
+APP_URL = "https://subculturesshopv3.subcultures-style-studio.workers.dev"
+
+# Cloudflare D1 database binding (dedicated V3 database; keeps legacy V1/V2 databases untouched).
+# Schema applied via migrations/0001_initial_d1_schema.sql and migrations/0002_v3_parity_and_missing_tables.sql.
+[[d1_databases]]
+binding = "DB"
+database_name = "subcultures-v3-db"
+database_id = "8a09e556-efc2-42a5-b512-a34d5f8c014e"
+
+# ---------------------------------------------------------------------------
+# SECRETS (DO NOT put secret values in this file!)
+# Image storage uses Google Apps Script + Google Drive (no Cloudflare R2).
+# Add secrets manually in Cloudflare Dashboard -> Workers & Pages ->
+# subcultures-style-studio -> Settings -> Variables and Secrets (type: Secret),
+# or via Wrangler CLI:
+#   npx wrangler secret put STRIPE_SECRET_KEY
+#   npx wrangler secret put STRIPE_WEBHOOK_SECRET
+#   npx wrangler secret put ADMIN_PASSWORD
+#   npx wrangler secret put APPS_SCRIPT_EMAIL_URL
+#   npx wrangler secret put APPS_SCRIPT_UPLOAD_URL
+#   npx wrangler secret put APPS_SCRIPT_SECRET
+# ---------------------------------------------------------------------------
